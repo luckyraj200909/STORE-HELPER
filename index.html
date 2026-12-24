@@ -5,104 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Store Helper</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0d1420" />
+  <meta name="theme-color" content="#0b1324" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --bg-outer: #05080d; --bg-app: #090e16; --bg-header: #0d1420; --bg-card: #121b2b;
-      --bg-card-soft: #182438; --bg-input: #0b121d; --border-color: #24334d; --border-strong: #374e75;
-      --text-main: #f3f6fb; --text-muted: #94a3b8; --accent: #38bdf8; --accent-text: #04131c;
-      --btn-sec-bg: #1e2d45; --btn-sec-text: #e2e8f0; --nav-bg: #0d1420; --nav-active-bg: #1d4ed8;
-      --nav-active-text: #ffffff; --danger: #ef4444; --success: #22c55e; --warning: #f59e0b;
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35); --blur: 0px;
+      --bg-outer: #050914;
+      --bg-app: radial-gradient(circle at 18% 12%, #1d4ed8 0%, #0b1324 45%, #070b14 100%);
+      --bg-header: rgba(15, 23, 42, 0.72);
+      --bg-card: rgba(20, 31, 56, 0.68);
+      --bg-card-soft: rgba(30, 45, 78, 0.65);
+      --bg-input: rgba(9, 15, 28, 0.85);
+      --border: rgba(148, 163, 184, 0.28);
+      --border-strong: rgba(125, 211, 252, 0.55);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-text: #041522;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --depth-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --blur: 16px;
     }
-    body[data-theme="day"] {
-      --bg-outer: #e2e8f0; --bg-app: #f8fafc; --bg-header: #ffffff; --bg-card: #ffffff;
-      --bg-card-soft: #f1f5f9; --bg-input: #ffffff; --border-color: #cbd5e1; --border-strong: #94a3b8;
-      --text-main: #0f172a; --text-muted: #475569; --accent: #0f172a; --accent-text: #ffffff;
-      --btn-sec-bg: #e2e8f0; --btn-sec-text: #0f172a; --nav-bg: #ffffff; --nav-active-bg: #0f172a; --nav-active-text: #ffffff;
-      --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.08);
+    body[data-theme="glass3d"] {}
+    body[data-theme="obsidian3d"] {
+      --bg-app: linear-gradient(160deg, #161b26 0%, #0c0f17 60%, #07090e 100%);
+      --bg-header: #121722; --bg-card: #181f2e; --bg-card-soft: #222b3f; --bg-input: #0d111a;
+      --accent: #60a5fa; --accent-text: #071224; --depth-shadow: 0 14px 30px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
     }
-    body[data-theme="glass"] {
-      --bg-outer: #071324; --bg-app: radial-gradient(circle at 15% 15%, #0f4c5c 0%, #0b132b 48%, #2b1452 100%);
-      --bg-header: rgba(15, 23, 42, 0.65); --bg-card: rgba(18, 27, 46, 0.58); --bg-card-soft: rgba(30, 41, 68, 0.62);
-      --bg-input: rgba(11, 18, 34, 0.68); --border-color: rgba(255,255,255,0.18); --border-strong: rgba(196,181,253,0.38);
-      --accent: #a5b4fc; --accent-text: #0b1021; --nav-bg: rgba(13, 20, 32, 0.75); --nav-active-bg: #6366f1; --blur: 18px;
+    body[data-theme="frost3d"] {
+      --bg-app: linear-gradient(155deg, #f1f5f9 0%, #dbeafe 55%, #e2e8f0 100%);
+      --bg-header: rgba(255,255,255,0.85); --bg-card: rgba(255,255,255,0.88); --bg-card-soft: #e2e8f0; --bg-input: #ffffff;
+      --border: rgba(15,23,42,0.14); --border-strong: #0284c7; --text: #0f172a; --muted: #475569;
+      --accent: #0284c7; --accent-text: #ffffff; --depth-shadow: 0 12px 26px rgba(15,23,42,0.12), inset 0 1px 0 #ffffff;
     }
-    body[data-theme="emerald"] { --bg-outer: #021c17; --bg-app: #042f2e; --bg-header: #064e3b; --bg-card: #065f46; --bg-card-soft: #0f766e; --bg-input: #022c22; --border-color: #14b8a6; --text-main: #ecfdf5; --text-muted: #99f6e4; --accent: #34d399; --accent-text: #022c22; --nav-bg: #064e3b; --nav-active-bg: #10b981; --nav-active-text: #022c22; }
-    body[data-theme="sunset"] { --bg-outer: #1c0d14; --bg-app: #281124; --bg-header: #3b152c; --bg-card: #4a1931; --bg-card-soft: #63213c; --bg-input: #1e0b19; --border-color: #fb7185; --accent: #fb923c; --accent-text: #1c1917; --nav-bg: #3b152c; --nav-active-bg: #f97316; --nav-active-text: #1c1917; }
-    body[data-theme="cyber"] { --bg-outer: #04040c; --bg-app: #09091a; --bg-header: #11112e; --bg-card: #16163a; --bg-card-soft: #212152; --bg-input: #070714; --border-color: #4f46e5; --accent: #22d3ee; --accent-text: #04131c; --nav-bg: #11112e; --nav-active-bg: #ec4899; --nav-active-text: #ffffff; }
-    body[data-theme="rose"] { --bg-outer: #1f1218; --bg-app: #2c1822; --bg-header: #3d2130; --bg-card: #4d293c; --bg-card-soft: #63364e; --bg-input: #1d0f16; --border-color: #f472b6; --accent: #f472b6; --accent-text: #250b18; --nav-bg: #3d2130; --nav-active-bg: #db2777; --nav-active-text: #ffffff; }
-    body[data-theme="ocean"] { --bg-outer: #03121d; --bg-app: #061d2e; --bg-header: #0b2d45; --bg-card: #0f3b5c; --bg-card-soft: #164e78; --bg-input: #041522; --border-color: #0284c7; --accent: #38bdf8; --accent-text: #04131c; --nav-bg: #0b2d45; --nav-active-bg: #0284c7; --nav-active-text: #ffffff; }
-    body[data-theme="violet"] { --bg-outer: #120b24; --bg-app: #1b1036; --bg-header: #291752; --bg-card: #361f6b; --bg-card-soft: #482b8c; --bg-input: #120926; --border-color: #8b5cf6; --accent: #c084fc; --accent-text: #18082b; --nav-bg: #291752; --nav-active-bg: #7c3aed; --nav-active-text: #ffffff; }
-    body[data-theme="mint"] { --bg-outer: #d1fae5; --bg-app: #ecfdf5; --bg-header: #ffffff; --bg-card: #ffffff; --bg-card-soft: #d1fae5; --bg-input: #f0fdf4; --border-color: #6ee7b7; --text-main: #064e3b; --text-muted: #047857; --accent: #059669; --accent-text: #ffffff; --btn-sec-bg: #a7f3d0; --btn-sec-text: #064e3b; --nav-bg: #ffffff; --nav-active-bg: #059669; --nav-active-text: #ffffff; }
-    body[data-theme="amber"] { --bg-outer: #1c1506; --bg-app: #291f0a; --bg-header: #3b2c0e; --bg-card: #4a3712; --bg-card-soft: #614818; --bg-input: #1c1405; --border-color: #d97706; --accent: #fbbf24; --accent-text: #1c1405; --nav-bg: #3b2c0e; --nav-active-bg: #d97706; --nav-active-text: #ffffff; }
-    body[data-theme="crimson"] { --bg-outer: #1c070b; --bg-app: #290a11; --bg-header: #3d0f19; --bg-card: #4f1421; --bg-card-soft: #691b2c; --bg-input: #1a060a; --border-color: #e11d48; --accent: #fb7185; --accent-text: #24040a; --nav-bg: #3d0f19; --nav-active-bg: #be123c; --nav-active-text: #ffffff; }
-    body[data-theme="nord"] { --bg-outer: #1e2430; --bg-app: #242933; --bg-header: #2e3440; --bg-card: #3b4252; --bg-card-soft: #434c5e; --bg-input: #1f242e; --border-color: #4c566a; --accent: #88c0d0; --accent-text: #1e2430; --nav-bg: #2e3440; --nav-active-bg: #5e81ac; --nav-active-text: #eceff4; }
-    body[data-theme="sakura"] { --bg-outer: #fce7f3; --bg-app: #fdf2f8; --bg-header: #ffffff; --bg-card: #ffffff; --bg-card-soft: #fce7f3; --bg-input: #fff1f2; --border-color: #f9a8d4; --text-main: #4a042b; --text-muted: #831843; --accent: #db2777; --accent-text: #ffffff; --btn-sec-bg: #fbcfe8; --btn-sec-text: #4a042b; --nav-bg: #ffffff; --nav-active-bg: #db2777; --nav-active-text: #ffffff; }
-    body[data-theme="mocha"] { --bg-outer: #1a120d; --bg-app: #261b14; --bg-header: #36261d; --bg-card: #473226; --bg-card-soft: #5c4233; --bg-input: #19110c; --border-color: #a16207; --accent: #fdba74; --accent-text: #1f140e; --nav-bg: #36261d; --nav-active-bg: #b45309; --nav-active-text: #ffffff; }
+    body[data-theme="emerald3d"] {
+      --bg-app: radial-gradient(circle at 20% 10%, #065f46 0%, #042f2e 55%, #021818 100%);
+      --bg-header: rgba(6,78,59,0.82); --bg-card: rgba(6,95,70,0.72); --bg-card-soft: rgba(15,118,110,0.68); --bg-input: #022c22;
+      --accent: #34d399; --accent-text: #032219; --border-strong: #6ee7b7;
+    }
+    body[data-theme="sunset3d"] {
+      --bg-app: linear-gradient(145deg, #7c2d12 0%, #4c1d95 55%, #1e1b4b 100%);
+      --bg-header: rgba(49,24,78,0.82); --bg-card: rgba(67,29,92,0.72); --bg-card-soft: rgba(91,33,108,0.68); --bg-input: #1f0d2b;
+      --accent: #fb923c; --accent-text: #1c0c04; --border-strong: #fdba74;
+    }
+    body[data-theme="cyber3d"] {
+      --bg-app: linear-gradient(140deg, #090d26 0%, #1e1b4b 55%, #090914 100%);
+      --bg-header: rgba(17,24,59,0.85); --bg-card: rgba(24,33,82,0.75); --bg-card-soft: rgba(37,49,115,0.72); --bg-input: #070a1c;
+      --accent: #22d3ee; --accent-text: #031721; --border-strong: #67e8f9;
+    }
+    body[data-theme="rose3d"] {
+      --bg-app: linear-gradient(150deg, #831843 0%, #4c0519 55%, #1f0913 100%);
+      --bg-header: rgba(76,5,25,0.82); --bg-card: rgba(102,14,43,0.72); --bg-card-soft: rgba(136,19,55,0.68); --bg-input: #260711;
+      --accent: #f472b6; --accent-text: #270415; --border-strong: #fbcfe8;
+    }
+    body[data-theme="ocean3d"] {
+      --bg-app: linear-gradient(160deg, #0369a1 0%, #0c4a6e 52%, #041b2d 100%);
+      --bg-header: rgba(7,52,82,0.85); --bg-card: rgba(12,74,110,0.75); --bg-card-soft: rgba(14,116,144,0.65); --bg-input: #041a29;
+      --accent: #7dd3fc; --accent-text: #031b2b; --border-strong: #bae6fd;
+    }
+    body[data-theme="violet3d"] {
+      --bg-app: linear-gradient(155deg, #4c1d95 0%, #2e1065 55%, #120726 100%);
+      --bg-header: rgba(46,16,101,0.85); --bg-card: rgba(76,29,149,0.7); --bg-card-soft: rgba(91,33,182,0.68); --bg-input: #170833;
+      --accent: #c4b5fd; --accent-text: #1b0b3d; --border-strong: #ddd6fe;
+    }
+    body[data-theme="nord3d"] {
+      --bg-app: linear-gradient(160deg, #3b4252 0%, #2e3440 58%, #1e232b 100%);
+      --bg-header: rgba(46,52,64,0.88); --bg-card: rgba(59,66,82,0.78); --bg-card-soft: rgba(67,76,94,0.75); --bg-input: #1f242e;
+      --accent: #88c0d0; --accent-text: #162028; --border-strong: #8fbcbb;
+    }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg-outer); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; }
-    .app-shell { width: 100%; max-width: 540px; min-height: 100vh; background: var(--bg-app); border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; position: relative; }
-    .top-header { position: sticky; top: 0; z-index: 25; background: var(--bg-header); backdrop-filter: blur(var(--blur)); border-bottom: 1px solid var(--border-color); padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .logo-svg { width: 36px; height: 36px; flex-shrink: 0; }
-    .brand-title { font-size: 16px; font-weight: 800; }
-    .brand-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .header-actions { display: flex; gap: 6px; }
-    .icon-btn { height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-card-soft); color: var(--text-main); font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
-    .icon-btn.danger { background: rgba(239, 68, 68, 0.14); color: var(--danger); border-color: rgba(239, 68, 68, 0.35); }
-    .content { flex: 1; padding: 14px 14px 92px; display: flex; flex-direction: column; gap: 12px; }
-    .card { background: var(--bg-card); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border-color); border-radius: 16px; padding: 14px; box-shadow: var(--shadow-card); }
-    .card-soft { background: var(--bg-card-soft); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 12px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body { background: #04070e; color: var(--text); min-height: 100vh; display: flex; justify-content: center; }
+    .app { width: 100%; max-width: 560px; min-height: 100vh; background: var(--bg-app); border-left: 1px solid var(--border); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: relative; }
+    .header { position: sticky; top: 0; z-index: 25; background: var(--bg-header); backdrop-filter: blur(var(--blur)); border-bottom: 1px solid var(--border); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .avatar { width: 38px; height: 38px; border-radius: 12px; object-fit: cover; border: 1.5px solid var(--border-strong); background: var(--bg-card-soft); display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
+    .content { flex: 1; padding: 12px 12px 92px; display: flex; flex-direction: column; gap: 10px; }
+    .card { background: var(--bg-card); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: 18px; padding: 13px; box-shadow: var(--depth-shadow); }
+    .card-soft { background: var(--bg-card-soft); border: 1px solid var(--border); border-radius: 13px; padding: 10px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .muted { color: var(--text-muted); font-size: 12px; }
-    .tiny-caps { font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); }
-    .input, select, textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 10px; padding: 9px 11px; font-size: 14px; outline: none; }
-    .btn { border: none; border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .row-sheet { display: grid; grid-template-columns: 28px 1.6fr 0.75fr 0.9fr 34px; gap: 6px; align-items: center; background: var(--bg-card-soft); border: 1px solid var(--border); border-radius: 11px; padding: 6px; }
+    .input, select, textarea { width: 100%; background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; font-size: 13.5px; outline: none; }
+    .input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .btn { border: none; border-radius: 11px; padding: 9px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
     .btn.primary { background: var(--accent); color: var(--accent-text); }
-    .btn.secondary { background: var(--btn-sec-bg); color: var(--btn-sec-text); border: 1px solid var(--border-color); }
-    .btn.success { background: var(--success); color: #ffffff; }
+    .btn.success { background: var(--success); color: #fff; }
     .btn.warning { background: var(--warning); color: #111827; }
-    .btn.danger { background: var(--danger); color: #ffffff; }
-    .btn.sm { padding: 6px 8px; font-size: 11px; border-radius: 8px; }
-    .badge { display: inline-flex; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .badge.ok { background: rgba(34,197,94,0.16); color: var(--success); }
-    .badge.warn { background: rgba(245,158,11,0.18); color: var(--warning); }
-    .sheet-row { display: grid; grid-template-columns: 28px 1.6fr 0.7fr 0.9fr 34px; gap: 6px; align-items: center; background: var(--bg-card-soft); border: 1px solid var(--border-color); border-radius: 10px; padding: 6px; }
-    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 540px; background: var(--nav-bg); backdrop-filter: blur(var(--blur)); border-top: 1px solid var(--border-color); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 6px 10px; z-index: 30; }
-    .nav-btn { background: transparent; border: none; color: var(--text-muted); padding: 6px 2px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .nav-btn.active { background: var(--nav-active-bg); color: var(--nav-active-text); font-weight: 700; }
-    .auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .auth-card { width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
-    .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 10px 0; }
-    .pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--border-strong); }
-    .pin-dot.filled { background: var(--accent); border-color: var(--accent); }
-    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .key-btn { padding: 14px 0; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card-soft); color: var(--text-main); font-size: 18px; font-weight: 700; cursor: pointer; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .modal-box { width: 100%; max-width: 470px; max-height: 88vh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .thumb-grid { display: flex; gap: 6px; flex-wrap: wrap; }
-    .thumb-grid img { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color); }
-    .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8; padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 90; }
-    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-    .divider { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 11px; margin: 2px 0; }
-    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border-color); }
+    .btn.danger { background: var(--danger); color: #fff; }
+    .btn.secondary { background: var(--bg-card-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn.sm { padding: 6px 8px; font-size: 11px; border-radius: 9px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .badge { display: inline-flex; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge.ok { background: rgba(34,197,94,0.2); color: #4ade80; }
+    .badge.warn { background: rgba(245,158,11,0.22); color: #fbbf24; }
+    .alert-box { border-left: 4px solid var(--warning); background: rgba(245,158,11,0.14); border-radius: 12px; padding: 9px 11px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .thumbs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 9px; border: 1px solid var(--border-strong); }
+    .nav { position: fixed; bottom: 0; width: 100%; max-width: 560px; background: var(--bg-header); backdrop-filter: blur(var(--blur)); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5,1fr); padding: 6px 6px 10px; z-index: 30; }
+    .nav button { background: transparent; border: none; color: var(--muted); border-radius: 12px; padding: 6px 2px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav button.active { background: var(--accent); color: var(--accent-text); }
+    .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal { width: 100%; max-width: 490px; max-height: 88vh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 18px; padding: 15px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--depth-shadow); }
+    .auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #f8fafc; border: 1px solid var(--accent); padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 95; max-width: 92vw; text-align: center; }
+    .theme-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 7px; margin-top: 6px; }
   </style>
 </head>
-<body data-theme="glass">
-  <div id="app" class="app-shell"></div>
+<body data-theme="glass3d">
+  <div id="app" class="app"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword,
-      sendPasswordResetEmail, updatePassword
+      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBYU_XJ0d5WviNN1w81o24SGPEDHGtZtyI",
@@ -114,132 +134,165 @@
       measurementId: "G-KJ3C3KC0SB"
     };
 
-    const fbApp = initializeApp(firebaseConfig);
-    const auth = getAuth(fbApp);
-    const db = getFirestore(fbApp);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
 
     const THEMES = [
-      ["glass", "Glass Calc"], ["night", "Night"], ["day", "Day"],
-      ["emerald", "Emerald"], ["sunset", "Sunset"], ["cyber", "Cyber Neon"],
-      ["rose", "Rose Gold"], ["ocean", "Ocean"], ["violet", "Violet"],
-      ["mint", "Mint"], ["amber", "Amber"], ["crimson", "Crimson"],
-      ["nord", "Nord Ice"], ["sakura", "Sakura"], ["mocha", "Mocha"]
+      ["glass3d", "Glass 3D"],
+      ["obsidian3d", "Obsidian Depth"],
+      ["frost3d", "Frost Ceramic"],
+      ["emerald3d", "Emerald 3D"],
+      ["sunset3d", "Sunset Prism"],
+      ["cyber3d", "Cyber Holo"],
+      ["rose3d", "Rose 3D"],
+      ["ocean3d", "Ocean Trench"],
+      ["violet3d", "Violet Neon"],
+      ["nord3d", "Nord Slate"]
     ];
 
-    const GUEST_KEY = "store_helper_guest_v2";
-    const THEME_KEY = "store_helper_theme_v2";
+    const todayISO = () => new Date().toISOString().slice(0, 10);
+    const fmtDate = (iso) => {
+      if (!iso) return "";
+      const d = new Date(iso + "T00:00:00");
+      return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    };
+    const makeRows = (n = 30) => Array.from({ length: n }, (_, i) => ({ id: i + 1, item: "", qty: "", price: "" }));
+    const maskEmail = (email) => {
+      if (!email || !email.includes("@")) return "guest@local";
+      const [userPart, domainPart] = email.split("@");
+      const prefix = userPart.slice(0, 2);
+      return `${prefix}${"*".repeat(Math.max(4, userPart.length - 2))}@${domainPart}`;
+    };
 
-    function todayStr() {
-      return new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-    }
-    function makeSheetRows(count = 30) {
-      return Array.from({ length: count }, (_, i) => ({ id: i + 1, item: "", qty: "", price: "" }));
-    }
-    function defaultData() {
+    function defaultStore() {
       return {
+        profile: { name: "", dob: "", avatar: "", appPasswordHash: "" },
         pin: "",
-        sheet: { date: todayStr(), rows: makeSheetRows(30) },
-        records: [], stocks: [], orders: []
+        sheet: { date: todayISO(), rows: makeRows(30) },
+        records: [],
+        stocks: [],
+        orders: [],
+        lastStockNotifyDate: ""
       };
     }
 
-    let data = defaultData();
-    let theme = localStorage.getItem(THEME_KEY) || "glass";
-    function applyTheme() { document.body.setAttribute("data-theme", theme); localStorage.setItem(THEME_KEY, theme); }
-    applyTheme();
+    let store = defaultStore();
+    let unsubCloud = null;
+    let saveTimer = null;
+    let toastTimer = null;
 
     const ui = {
       user: null,
-      guestMode: false,
-      authMode: "login", // "login" | "signup"
-      authEmail: "",
-      authPass: "",
+      guest: false,
+      authMode: "login",
       authError: "",
-      pinUnlocked: true,
-      pinEntry: "",
+      deviceUnlocked: false,
+      pinUnlocked: false,
+      showOnboardingPass: false,
       activeTab: "newday",
       orderFilter: "all",
       showSettings: false,
-      pinInput: "",
-      newPassInput: "",
       modal: null,
       draftImages: [],
       toast: "",
-      syncStatus: "Local"
+      syncLabel: "Auto-Sync"
     };
 
-    function storageKey() { return ui.user ? `store_helper_user_${ui.user.uid}` : GUEST_KEY; }
-    function cloudDocId() { return ui.user ? `user_${ui.user.uid}` : "guest_shared_ledger"; }
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function docKey() {
+      return ui.user ? `user_${ui.user.uid}` : "guest_store_helper";
+    }
+    function localKey() {
+      return `store_helper_v3_${docKey()}`;
+    }
 
     function loadLocal() {
-      data = defaultData();
+      store = defaultStore();
       try {
-        const raw = JSON.parse(localStorage.getItem(storageKey()));
-        if (raw && typeof raw === "object") data = { ...defaultData(), ...raw };
-      } catch {}
-      ui.pinUnlocked = !data.pin;
-    }
-
-    function saveLocal() { localStorage.setItem(storageKey(), JSON.stringify(data)); }
-
-    async function syncToCloud() {
-      saveLocal();
-      try {
-        ui.syncStatus = "Syncing...";
-        await setDoc(doc(db, "ledgers", cloudDocId()), {
-          ...data,
-          email: ui.user?.email || "guest",
-          updatedAt: Date.now()
-        }, { merge: true });
-        ui.syncStatus = "Cloud OK";
-      } catch {
-        ui.syncStatus = "Local Only";
-      }
-    }
-
-    async function pullFromCloud() {
-      try {
-        const snap = await getDoc(doc(db, "ledgers", cloudDocId()));
-        if (snap.exists()) {
-          const r = snap.data();
-          data = {
-            pin: r.pin || data.pin || "",
-            sheet: r.sheet || data.sheet,
-            records: Array.isArray(r.records) ? r.records : data.records,
-            stocks: Array.isArray(r.stocks) ? r.stocks : data.stocks,
-            orders: Array.isArray(r.orders) ? r.orders : data.orders
+        const parsed = JSON.parse(localStorage.getItem(localKey()));
+        if (parsed && typeof parsed === "object") {
+          store = {
+            ...defaultStore(),
+            ...parsed,
+            profile: { ...defaultStore().profile, ...(parsed.profile || {}) },
+            sheet: { date: parsed.sheet?.date || todayISO(), rows: Array.isArray(parsed.sheet?.rows) && parsed.sheet.rows.length ? parsed.sheet.rows : makeRows(30) },
+            records: Array.isArray(parsed.records) ? parsed.records : [],
+            stocks: Array.isArray(parsed.stocks) ? parsed.stocks : [],
+            orders: Array.isArray(parsed.orders) ? parsed.orders : []
           };
-          saveLocal();
-          ui.pinUnlocked = !data.pin;
-          ui.syncStatus = "Cloud OK";
         }
-      } catch {
-        ui.syncStatus = "Local Only";
-      }
+      } catch {}
+      ui.pinUnlocked = !store.pin;
     }
 
-    let toastTimer = null;
-    function showToast(msg) {
-      ui.toast = msg; render();
+    function scheduleAutoSave() {
+      localStorage.setItem(localKey(), JSON.stringify(store));
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          ui.syncLabel = "Saving...";
+          await setDoc(doc(db, "store_helper_data", docKey()), {
+            ...store,
+            email: ui.user?.email || "guest",
+            updatedAt: Date.now()
+          }, { merge: true });
+          ui.syncLabel = "Synced";
+        } catch {
+          ui.syncLabel = "Offline Saved";
+        }
+      }, 350);
+    }
+
+    function bindRealtimeCloud() {
+      if (unsubCloud) { unsubCloud(); unsubCloud = null; }
+      unsubCloud = onSnapshot(doc(db, "store_helper_data", docKey()), (snap) => {
+        if (!snap.exists()) return;
+        const remote = snap.data();
+        store = {
+          ...defaultStore(),
+          ...remote,
+          profile: { ...defaultStore().profile, ...(remote.profile || {}) },
+          sheet: remote.sheet?.rows ? remote.sheet : store.sheet,
+          records: Array.isArray(remote.records) ? remote.records : store.records,
+          stocks: Array.isArray(remote.stocks) ? remote.stocks : store.stocks,
+          orders: Array.isArray(remote.orders) ? remote.orders : store.orders
+        };
+        localStorage.setItem(localKey(), JSON.stringify(store));
+        ui.pinUnlocked = !store.pin ? true : ui.pinUnlocked;
+        ui.syncLabel = "Live Sync";
+        render();
+      }, () => { ui.syncLabel = "Offline"; });
+    }
+
+    function toast(msg) {
+      ui.toast = msg;
+      render();
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { ui.toast = ""; render(); }, 2500);
+      toastTimer = setTimeout(() => { ui.toast = ""; render(); }, 3000);
     }
 
     const fmtINR = (n) => "₹" + (Number(n) || 0).toLocaleString("en-IN");
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
-    function compressImage(file) {
+    function readImageBase64(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
+            const maxDim = 900;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
             const canvas = document.createElement("canvas");
-            const scale = Math.min(1, 460 / img.width);
-            canvas.width = img.width * scale; canvas.height = img.height * scale;
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
             canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.62));
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
           };
           img.src = e.target.result;
         };
@@ -247,188 +300,317 @@
       });
     }
 
-    function downloadOrdersPDF(filterType) {
-      const { jsPDF } = window.jspdf;
-      const docPdf = new jsPDF();
-      const list = filterType === "all" ? data.orders : data.orders.filter((o) => o.status.toLowerCase() === filterType);
-      if (!list.length) return showToast(`No ${filterType} orders.`);
-      let y = 14;
-      docPdf.setFontSize(15);
-      docPdf.text(`Store Helper - ${filterType.toUpperCase()} Orders`, 14, y);
-      y += 9;
-      list.forEach((o, i) => {
-        if (y > 235) { docPdf.addPage(); y = 14; }
-        docPdf.setFontSize(11);
-        docPdf.text(`${i + 1}. [${o.status}] ${o.customer} (${o.date}) - Rs. ${o.amount}`, 14, y);
-        y += 6;
-        if (o.description) {
-          docPdf.setFontSize(9.5);
-          const lines = docPdf.splitTextToSize("Description: " + o.description, 180);
-          docPdf.text(lines, 14, y);
-          y += lines.length * 4.8 + 2;
+    function buildNotifications() {
+      const alerts = [];
+      const now = new Date();
+      const today = todayISO();
+      const tomorrow = new Date(now.getTime() + 86400000).toISOString().slice(0, 10);
+
+      // Stock low / out-of-stock (once per day)
+      const lowStocks = store.stocks.filter((s) => Number(s.qty) <= 0 || Number(s.qty) <= Number(s.minQty ?? 2));
+      if (lowStocks.length) {
+        alerts.push(`Stock Alert: ${lowStocks.map((s) => `${s.name} (${Number(s.qty) <= 0 ? "Out of stock" : "Need to buy: " + s.qty})`).join(", ")}`);
+        if (store.lastStockNotifyDate !== today) {
+          store.lastStockNotifyDate = today;
+          scheduleAutoSave();
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("Store Helper — Stock Alert", { body: alerts[alerts.length - 1] });
+          }
         }
-        if (o.images?.length) {
-          let x = 14;
-          o.images.forEach((imgData) => {
-            if (x + 32 > 196) { x = 14; y += 35; }
-            if (y + 33 > 280) { docPdf.addPage(); y = 14; x = 14; }
-            try { docPdf.addImage(imgData, "JPEG", x, y, 30, 30); } catch {}
-            x += 34;
-          });
-          y += 37;
-        } else y += 3;
+      }
+
+      // Orders delivery reminder (1 day before) + next order countdown
+      store.orders.forEach((o) => {
+        if (o.status === "Pending" && o.deliveryDate === tomorrow) {
+          alerts.push(`Delivery Tomorrow: ${o.customer} (${fmtDate(o.deliveryDate)})`);
+        }
+        if (o.status === "Delivered" && Number(o.nextOrderGapDays) > 0 && o.deliveredAt) {
+          const nextDate = new Date(new Date(o.deliveredAt + "T00:00:00").getTime() + Number(o.nextOrderGapDays) * 86400000);
+          const diffDays = Math.ceil((nextDate.getTime() - new Date(today + "T00:00:00").getTime()) / 86400000);
+          const nextIso = nextDate.toISOString().slice(0, 10);
+          if (diffDays > 0) {
+            alerts.push(`Next order ${diffDays} day to go — get ready for next order (${o.customer})`);
+          }
+          if (nextIso === tomorrow) {
+            alerts.push(`Reminder: ${o.customer} ka next order kal (${fmtDate(nextIso)}) hai.`);
+          }
+        }
       });
-      docPdf.save(`Store_Helper_${filterType}_orders.pdf`);
-      showToast("PDF downloaded");
+
+      return alerts;
     }
 
-    function logoSvg() {
-      return `<svg class="logo-svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#0f172a"/><path d="M16 24L20 15H44L48 24H16Z" fill="#38bdf8"/><rect x="17" y="26" width="30" height="23" rx="4" fill="#1e293b" stroke="#93c5fd" stroke-width="2"/><circle cx="47" cy="46" r="9" fill="#22c55e"/></svg>`;
+    function exportRecordsExcelCSV() {
+      const lines = ["Date,Row,Item,Qty,Price"];
+      store.records.forEach((rec) => {
+        (rec.items || []).forEach((it, idx) => {
+          lines.push(`"${rec.date}",${idx + 1},"${String(it.item || "").replace(/"/g, '""')}",${it.qty || 0},${it.price || 0}`);
+        });
+        lines.push(`"${rec.date}",TOTAL,"Day Total","",${rec.total || 0}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Store_Helper_Customer_Records.csv";
+      a.click();
+      toast("Customer records Excel/CSV downloaded");
+    }
+
+    function downloadOrdersPDF(filterType) {
+      const { jsPDF } = window.jspdf;
+      const docPdf = new jsPDF({ unit: "mm", format: "a4" });
+      const list = filterType === "all" ? store.orders : store.orders.filter((o) => o.status.toLowerCase() === filterType);
+      if (!list.length) return toast(`No ${filterType} orders.`);
+
+      let y = 14;
+      list.forEach((o, idx) => {
+        if (idx > 0) { docPdf.addPage(); y = 14; }
+        docPdf.setFontSize(14);
+        docPdf.text(`Store Helper - Order Bill #${idx + 1} (${o.status})`, 14, y);
+        y += 7;
+
+        // Excel-style bill table
+        const cols = [14, 76, 108, 144, 172];
+        const colW = [62, 32, 36, 28, 24];
+        const headers = ["Customer / Item", "Date", "Delivery", "Gap Days", "Amount"];
+        docPdf.setFontSize(9.5);
+        headers.forEach((h, i) => {
+          docPdf.rect(cols[i], y, colW[i], 8);
+          docPdf.text(h, cols[i] + 2, y + 5.3);
+        });
+        y += 8;
+
+        const vals = [
+          String(o.customer || "-").slice(0, 32),
+          fmtDate(o.date),
+          fmtDate(o.deliveryDate) || "-",
+          String(o.nextOrderGapDays || 0),
+          `Rs.${Number(o.amount || 0)}`
+        ];
+        vals.forEach((v, i) => {
+          docPdf.rect(cols[i], y, colW[i], 8);
+          docPdf.text(v, cols[i] + 2, y + 5.3);
+        });
+        y += 13;
+
+        // Description box below bill
+        const descText = o.description && o.description.trim() ? o.description.trim() : "No description.";
+        const descLines = docPdf.splitTextToSize(descText, 174);
+        const boxH = Math.max(16, descLines.length * 5 + 8);
+        docPdf.rect(14, y, 182, boxH);
+        docPdf.setFontSize(9);
+        docPdf.text("Description:", 16, y + 5);
+        docPdf.text(descLines, 16, y + 10.5);
+        y += boxH + 8;
+
+        // ALL uploaded images (multi-page as needed)
+        const imgs = Array.isArray(o.images) ? o.images : [];
+        let x = 14;
+        const imgW = 56, imgH = 56, gap = 6;
+        imgs.forEach((src) => {
+          if (x + imgW > 198) { x = 14; y += imgH + gap; }
+          if (y + imgH > 282) { docPdf.addPage(); y = 16; x = 14; }
+          try { docPdf.addImage(src, "JPEG", x, y, imgW, imgH); } catch {}
+          x += imgW + gap;
+        });
+      });
+
+      docPdf.save(`Store_Helper_${filterType}_orders.pdf`);
+      toast("Full PDF with bill, description & all photos downloaded");
     }
 
     function render() {
       const root = document.getElementById("app");
       let html = ui.toast ? `<div class="toast">${esc(ui.toast)}</div>` : "";
 
-      if (!ui.user && !ui.guestMode) {
+      if (!ui.user && !ui.guest) {
         html += `
           <div class="auth-wrap">
-            <div class="auth-card">
-              <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
-                ${logoSvg()}
-                <div style="text-align:left;">
-                  <h1 style="font-size:21px;font-weight:800;">Store Helper</h1>
-                  <div class="muted">Google • Email/Password • Guest</div>
-                </div>
+            <div class="modal" style="max-width:420px;">
+              <div style="text-align:center;">
+                <h2 style="font-size:22px;">Store Helper</h2>
+                <div class="muted">Google • Email/Password • Guest</div>
               </div>
-
-              <button type="button" id="btnGoogleLogin" class="btn primary" style="padding:12px;">🔵 Sign in with Google</button>
-
-              <div class="divider">OR EMAIL / PASSWORD</div>
-
+              <button type="button" id="btnGoogle" class="btn primary">🔵 Sign in with Google</button>
               <div class="grid-2">
-                <button type="button" id="modeLogin" class="btn ${ui.authMode==='login'?'primary':'secondary'} sm">Login</button>
-                <button type="button" id="modeSignup" class="btn ${ui.authMode==='signup'?'primary':'secondary'} sm">Create Account</button>
+                <button type="button" id="tabLogin" class="btn ${ui.authMode==="login"?"primary":"secondary"} sm">Login</button>
+                <button type="button" id="tabSignup" class="btn ${ui.authMode==="signup"?"primary":"secondary"} sm">Create Account</button>
               </div>
-
-              <form id="emailAuthForm" style="display:flex;flex-direction:column;gap:8px;text-align:left;">
-                <input class="input" id="authEmail" type="email" value="${esc(ui.authEmail)}" placeholder="Email address" required />
-                <input class="input" id="authPass" type="password" value="${esc(ui.authPass)}" placeholder="Password (min 6 chars)" minlength="6" required />
-                <button type="submit" class="btn success">${ui.authMode === "login" ? "Login with Password" : "Sign Up & Set Password"}</button>
+              <form id="authForm" style="display:flex;flex-direction:column;gap:8px;">
+                <input class="input" id="authEmail" type="email" placeholder="Email" required />
+                <input class="input" id="authPass" type="password" placeholder="Password (min 6 chars)" minlength="6" required />
+                <button type="submit" class="btn success">${ui.authMode === "login" ? "Login" : "Sign Up"}</button>
               </form>
-
-              <button type="button" id="btnForgotPass" class="btn secondary sm">🔑 Forgot Password (Reset Email)</button>
-              ${ui.authError ? `<div style="color:var(--danger);font-size:12px;font-weight:700;">${esc(ui.authError)}</div>` : ""}
-
-              <div class="divider">OR</div>
-              <button type="button" id="btnGuestEntry" class="btn secondary">👤 Continue as Guest</button>
+              <button type="button" id="btnResetEmail" class="btn secondary sm">✉️ Send Password Reset Email</button>
+              ${ui.authError ? `<div style="color:#f87171;font-size:12px;font-weight:700;">${esc(ui.authError)}</div>` : ""}
+              <button type="button" id="btnGuest" class="btn secondary">👤 Continue as Guest</button>
             </div>
           </div>`;
         root.innerHTML = html;
-        bindAuthEvents();
+        bindAuth();
         return;
       }
 
-      if (data.pin && !ui.pinUnlocked) {
-        const keys = ["1","2","3","4","5","6","7","8","9","Clear","0","⌫"];
+      if (ui.showOnboardingPass) {
         html += `
           <div class="auth-wrap">
-            <div class="auth-card">
-              <div style="font-size:30px;">🔒</div>
-              <h2>App Locked</h2>
-              <div class="muted">Enter 4-digit PIN</div>
-              <div class="pin-dots">${[0,1,2,3].map(i => `<div class="pin-dot ${ui.pinEntry.length>i?'filled':''}"></div>`).join("")}</div>
-              <div class="keypad">${keys.map(k => `<button type="button" class="key-btn" data-pin="${k}">${k}</button>`).join("")}</div>
-              <button type="button" id="pinLogout" class="btn secondary sm">Logout</button>
-            </div>
+            <form id="onboardForm" class="modal" style="max-width:420px;">
+              <h3>Complete Profile & App Password</h3>
+              <div class="muted">Account: ${esc(maskEmail(ui.user?.email || ""))}</div>
+              <input class="input" id="obName" value="${esc(store.profile.name)}" placeholder="Your Name" required />
+              <input class="input" id="obPass" type="password" minlength="6" placeholder="Set App Password (min 6 chars)" required />
+              <button type="submit" class="btn primary">Save & Continue</button>
+            </form>
           </div>`;
         root.innerHTML = html;
-        document.querySelectorAll("[data-pin]").forEach(b => b.onclick = () => {
-          const k = b.getAttribute("data-pin");
-          if (k === "Clear") ui.pinEntry = "";
-          else if (k === "⌫") ui.pinEntry = ui.pinEntry.slice(0,-1);
-          else if (ui.pinEntry.length < 4) {
-            ui.pinEntry += k;
-            if (ui.pinEntry.length === 4) {
-              if (ui.pinEntry === data.pin) { ui.pinUnlocked = true; ui.pinEntry = ""; showToast("Unlocked"); }
-              else { ui.pinEntry = ""; showToast("Wrong PIN"); }
-            }
-          }
+        document.getElementById("onboardForm").onsubmit = async (e) => {
+          e.preventDefault();
+          const name = document.getElementById("obName").value.trim();
+          const pass = document.getElementById("obPass").value;
+          store.profile.name = name;
+          store.profile.appPasswordHash = await sha256(pass);
+          ui.showOnboardingPass = false;
+          ui.deviceUnlocked = true;
+          scheduleAutoSave();
+          toast("Name & password saved");
           render();
-        });
+        };
+        return;
+      }
+
+      if (store.profile.appPasswordHash && !ui.deviceUnlocked) {
+        html += `
+          <div class="auth-wrap">
+            <form id="devicePassForm" class="modal" style="max-width:390px;">
+              <h3>🔐 Device Password Required</h3>
+              <div class="muted">${esc(store.profile.name || "User")} • ${esc(maskEmail(ui.user?.email || ""))}</div>
+              <input class="input" id="devPass" type="password" placeholder="Enter your password" required />
+              <button type="submit" class="btn primary">Unlock</button>
+              <button type="button" id="devLogout" class="btn secondary sm">Logout</button>
+            </form>
+          </div>`;
+        root.innerHTML = html;
+        document.getElementById("devicePassForm").onsubmit = async (e) => {
+          e.preventDefault();
+          const h = await sha256(document.getElementById("devPass").value);
+          if (h === store.profile.appPasswordHash) { ui.deviceUnlocked = true; render(); }
+          else toast("Wrong password");
+        };
+        document.getElementById("devLogout").onclick = doLogout;
+        return;
+      }
+
+      if (store.pin && !ui.pinUnlocked) {
+        html += `
+          <div class="auth-wrap">
+            <form id="pinUnlockForm" class="modal" style="max-width:360px;">
+              <h3>🔒 Enter App PIN</h3>
+              <input class="input" id="pinUnlockInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" required />
+              <button type="submit" class="btn primary">Unlock</button>
+              <button type="button" id="pinLogout" class="btn secondary sm">Logout</button>
+            </form>
+          </div>`;
+        root.innerHTML = html;
+        document.getElementById("pinUnlockForm").onsubmit = (e) => {
+          e.preventDefault();
+          if (document.getElementById("pinUnlockInput").value === store.pin) { ui.pinUnlocked = true; render(); }
+          else toast("Wrong PIN");
+        };
         document.getElementById("pinLogout").onclick = doLogout;
         return;
       }
 
-      const sheetTotal = data.sheet.rows.reduce((s,r) => s + (parseFloat(r.price)||0), 0);
-      const recTotal = data.records.reduce((s,r) => s + (Number(r.total)||0), 0);
-      const delTotal = data.orders.filter(o => o.status === "Delivered").reduce((s,o) => s + (Number(o.amount)||0), 0);
-      const pendTotal = data.orders.filter(o => o.status === "Pending").reduce((s,o) => s + (Number(o.amount)||0), 0);
-      const stkTotal = data.stocks.reduce((s,x) => s + (Number(x.price)||0), 0);
-      const userLabel = ui.user ? (ui.user.email || ui.user.displayName || "Google User") : "Guest";
+      const alerts = buildNotifications();
+      const sheetTotal = store.sheet.rows.reduce((s, r) => s + (parseFloat(r.price) || 0), 0);
+      const recTotal = store.records.reduce((s, r) => s + (Number(r.total) || 0), 0);
+      const delTotal = store.orders.filter((o) => o.status === "Delivered").reduce((s, o) => s + (Number(o.amount) || 0), 0);
+      const pendTotal = store.orders.filter((o) => o.status === "Pending").reduce((s, o) => s + (Number(o.amount) || 0), 0);
+      const stkTotal = store.stocks.reduce((s, x) => s + (Number(x.price) || 0), 0);
+
+      const displayName = store.profile.name || ui.user?.displayName || "Store Owner";
+      const avatarHtml = store.profile.avatar
+        ? `<img class="avatar" src="${store.profile.avatar}" alt="avatar" />`
+        : `<div class="avatar">${esc(displayName.slice(0, 1).toUpperCase())}</div>`;
 
       html += `
-        <header class="top-header">
-          <div class="brand-wrap">${logoSvg()}<div><div class="brand-title">Store Helper</div><div class="brand-sub">${esc(userLabel)} • ${esc(ui.syncStatus)}</div></div></div>
-          <div class="header-actions">
-            <button type="button" id="btnSyncNow" class="icon-btn">☁️ Sync</button>
-            <button type="button" id="openSettings" class="icon-btn">⚙️</button>
-            <button type="button" id="topLogout" class="icon-btn danger">Logout</button>
+        <header class="header">
+          <div class="brand">
+            ${avatarHtml}
+            <div style="min-width:0;">
+              <div style="font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(displayName)}</div>
+              <div class="muted">${esc(maskEmail(ui.user?.email || "guest@local"))} • ${esc(ui.syncLabel)}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="btnOpenSettings" class="btn secondary sm">⚙️ Settings</button>
+            <button type="button" id="btnLogout" class="btn danger sm">Logout</button>
           </div>
         </header>
         <main class="content">`;
 
+      if (alerts.length) {
+        html += `<div class="alert-box">${alerts.map((a) => `<div>🔔 ${esc(a)}</div>`).join("")}</div>`;
+      }
+
       if (ui.activeTab === "newday") {
         html += `
           <div class="card">
-            <div class="tiny-caps">NEW DAY SHEET • ${esc(data.sheet.date)} (${data.sheet.rows.length} rows)</div>
+            <div class="muted">NEW DAY SHEET • ${esc(fmtDate(store.sheet.date))}</div>
             <div style="font-size:22px;font-weight:800;margin:4px 0 8px;">Total: ${fmtINR(sheetTotal)}</div>
             <div class="grid-3">
-              <button type="button" id="btnNewDayAuto" class="btn warning">+ New Day</button>
+              <button type="button" id="btnNewDay" class="btn warning">+ New Day</button>
               <button type="button" id="btnSaveDay" class="btn success">💾 Save Day</button>
               <button type="button" id="btnAddRow" class="btn primary">+ Add Row</button>
             </div>
           </div>
           <div class="card" style="display:flex;flex-direction:column;gap:6px;">
-            ${data.sheet.rows.map(r => `
-              <div class="sheet-row">
+            ${store.sheet.rows.map((r) => `
+              <div class="row-sheet">
                 <span class="muted" style="text-align:center;font-weight:700;">${r.id}</span>
-                <input class="input" style="padding:7px 8px;font-size:13px;" data-s-id="${r.id}" data-s-field="item" value="${esc(r.item)}" placeholder="Customer / Item" />
-                <input class="input" style="padding:7px 6px;font-size:13px;" type="number" data-s-id="${r.id}" data-s-field="qty" value="${esc(r.qty)}" placeholder="Qty" />
-                <input class="input" style="padding:7px 6px;font-size:13px;" type="number" data-s-id="${r.id}" data-s-field="price" value="${esc(r.price)}" placeholder="₹0" />
-                <button type="button" class="btn danger sm" data-s-clear="${r.id}">✕</button>
+                <input class="input" data-sr="${r.id}" data-sf="item" value="${esc(r.item)}" placeholder="Customer / Item" />
+                <input class="input" type="number" data-sr="${r.id}" data-sf="qty" value="${esc(r.qty)}" placeholder="Qty" />
+                <input class="input" type="number" data-sr="${r.id}" data-sf="price" value="${esc(r.price)}" placeholder="₹0" />
+                <button type="button" class="btn danger sm" data-sclr="${r.id}">✕</button>
               </div>
             `).join("")}
           </div>`;
       } else if (ui.activeTab === "records") {
-        html += `<div class="card"><div class="tiny-caps">SAVED RECORDS</div><div style="font-size:18px;font-weight:800;">${data.records.length} Days</div></div>`;
-        html += data.records.map(r => `
+        html += `
           <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-            <div><b>${esc(r.date)}</b><div class="muted">${r.items.length} items • ${fmtINR(r.total)}</div></div>
-            <button type="button" class="btn danger sm" data-rec-del="${r.id}">🗑️</button>
-          </div>`).join("") || `<div class="card muted">No records yet.</div>`;
+            <div><div class="muted">CUSTOMER RECORDS</div><div style="font-size:18px;font-weight:800;">${store.records.length} Days</div></div>
+            <button type="button" id="btnExportCsv" class="btn success sm">📊 Excel/CSV</button>
+          </div>`;
+        html += store.records.map((r) => `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+            <div><b>${esc(fmtDate(r.date))}</b><div class="muted">${(r.items || []).length} rows • ${fmtINR(r.total)}</div></div>
+            <button type="button" class="btn danger sm" data-rdel="${r.id}">🗑️</button>
+          </div>`).join("") || `<div class="card muted">No saved day records.</div>`;
       } else if (ui.activeTab === "stocks") {
         html += `
           <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-            <div><div class="tiny-caps">STOCKS</div><div style="font-size:19px;font-weight:800;">Value: ${fmtINR(stkTotal)}</div></div>
+            <div><div class="muted">STOCKS</div><div style="font-size:19px;font-weight:800;">${fmtINR(stkTotal)}</div></div>
             <button type="button" id="btnAddStock" class="btn success sm">+ Add Stock</button>
           </div>`;
-        html += data.stocks.map(s => `
+        html += store.stocks.map((s) => {
+          const isOut = Number(s.qty) <= 0;
+          return `
           <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-            <div><b>${esc(s.name)}</b><div class="muted">Qty: ${s.qty} • ${fmtINR(s.price)}</div></div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn secondary sm" data-stk-edit="${s.id}">✏️</button>
-              <button type="button" class="btn danger sm" data-stk-del="${s.id}">🗑️</button>
+            <div>
+              <b>${esc(s.name)}</b> <span class="badge ${isOut ? "warn" : "ok"}">${isOut ? "Out of stock" : "Qty: " + s.qty}</span>
+              <div class="muted">Min alert: ${s.minQty ?? 2} • ${fmtINR(s.price)}</div>
             </div>
-          </div>`).join("") || `<div class="card muted">No stock items.</div>`;
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="btn secondary sm" data-sedit="${s.id}">✏️</button>
+              <button type="button" class="btn danger sm" data-sdel="${s.id}">🗑️</button>
+            </div>
+          </div>`;
+        }).join("") || `<div class="card muted">No stock items.</div>`;
       } else if (ui.activeTab === "orders") {
-        const pending = data.orders.filter(o => o.status === "Pending");
-        const delivered = data.orders.filter(o => o.status === "Delivered");
-        const list = ui.orderFilter === "pending" ? pending : ui.orderFilter === "delivered" ? delivered : data.orders;
+        const list = ui.orderFilter === "all" ? store.orders : store.orders.filter((o) => o.status.toLowerCase() === ui.orderFilter);
         html += `
           <div class="card" style="display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <b>Orders (Pending: ${pending.length} • Delivered: ${delivered.length})</b>
+              <b>Orders (${store.orders.length})</b>
               <button type="button" id="btnAddOrder" class="btn success sm">+ Add Order</button>
             </div>
             <div class="grid-3">
@@ -437,26 +619,27 @@
               <button type="button" id="pdfAll" class="btn primary sm">📄 All PDF</button>
             </div>
             <div class="grid-3">
-              <button type="button" class="btn ${ui.orderFilter==='all'?'primary':'secondary'} sm" data-of="all">All</button>
-              <button type="button" class="btn ${ui.orderFilter==='pending'?'primary':'secondary'} sm" data-of="pending">Pending</button>
-              <button type="button" class="btn ${ui.orderFilter==='delivered'?'primary':'secondary'} sm" data-of="delivered">Delivered</button>
+              <button type="button" class="btn ${ui.orderFilter==="all"?"primary":"secondary"} sm" data-of="all">All</button>
+              <button type="button" class="btn ${ui.orderFilter==="pending"?"primary":"secondary"} sm" data-of="pending">Pending</button>
+              <button type="button" class="btn ${ui.orderFilter==="delivered"?"primary":"secondary"} sm" data-of="delivered">Delivered</button>
             </div>
           </div>`;
-        html += list.map(o => `
+        html += list.map((o) => `
           <div class="card" style="display:flex;flex-direction:column;gap:6px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div><b>${esc(o.customer)}</b> • ${fmtINR(o.amount)} <span class="badge ${o.status==='Delivered'?'ok':'warn'}">${o.status}</span></div>
+              <div><b>${esc(o.customer)}</b> • ${fmtINR(o.amount)} <span class="badge ${o.status==="Delivered"?"ok":"warn"}">${o.status}</span></div>
               <div style="display:flex;gap:4px;">
-                <button type="button" class="btn warning sm" data-ord-toggle="${o.id}">⇄</button>
-                <button type="button" class="btn danger sm" data-ord-del="${o.id}">🗑️</button>
+                <button type="button" class="btn warning sm" data-otog="${o.id}">⇄</button>
+                <button type="button" class="btn danger sm" data-odel="${o.id}">🗑️</button>
               </div>
             </div>
-            ${o.description ? `<div class="muted">${esc(o.description)}</div>` : ""}
-            ${o.images?.length ? `<div class="thumb-grid">${o.images.map(src => `<img src="${src}" />`).join("")}</div>` : ""}
+            <div class="muted">Delivery: ${esc(fmtDate(o.deliveryDate) || "-")} • Gap after delivery: ${Number(o.nextOrderGapDays || 0)} day(s) • Photos: ${(o.images || []).length}</div>
+            ${o.description ? `<div class="card-soft" style="font-size:12.5px;">${esc(o.description)}</div>` : ""}
+            ${o.images?.length ? `<div class="thumbs">${o.images.map((src) => `<img src="${src}" />`).join("")}</div>` : ""}
           </div>`).join("") || `<div class="card muted">No orders.</div>`;
       } else {
         html += `
-          <div class="card"><div class="tiny-caps">EARNINGS</div><div style="font-size:28px;font-weight:800;color:var(--success);">${fmtINR(recTotal + delTotal)}</div></div>
+          <div class="card"><div class="muted">TOTAL EARNINGS</div><div style="font-size:28px;font-weight:800;color:#4ade80;">${fmtINR(recTotal + delTotal)}</div></div>
           <div class="grid-2">
             <div class="card"><div class="muted">Records</div><b>${fmtINR(recTotal)}</b></div>
             <div class="card"><div class="muted">Delivered</div><b>${fmtINR(delTotal)}</b></div>
@@ -466,211 +649,280 @@
       }
 
       html += `</main>
-        <nav class="bottom-nav">
-          <button type="button" class="nav-btn ${ui.activeTab==='newday'?'active':''}" data-tab="newday"><span>🧾</span><span>New Day</span></button>
-          <button type="button" class="nav-btn ${ui.activeTab==='records'?'active':''}" data-tab="records"><span>📄</span><span>Records</span></button>
-          <button type="button" class="nav-btn ${ui.activeTab==='stocks'?'active':''}" data-tab="stocks"><span>📦</span><span>Stocks</span></button>
-          <button type="button" class="nav-btn ${ui.activeTab==='orders'?'active':''}" data-tab="orders"><span>🚚</span><span>Orders</span></button>
-          <button type="button" class="nav-btn ${ui.activeTab==='earnings'?'active':''}" data-tab="earnings"><span>💰</span><span>Earnings</span></button>
+        <nav class="nav">
+          <button type="button" class="${ui.activeTab==="newday"?"active":""}" data-tab="newday">🧾<span>New Day</span></button>
+          <button type="button" class="${ui.activeTab==="records"?"active":""}" data-tab="records">📊<span>Records</span></button>
+          <button type="button" class="${ui.activeTab==="stocks"?"active":""}" data-tab="stocks">📦<span>Stocks</span></button>
+          <button type="button" class="${ui.activeTab==="orders"?"active":""}" data-tab="orders">🚚<span>Orders</span></button>
+          <button type="button" class="${ui.activeTab==="earnings"?"active":""}" data-tab="earnings">💰<span>Earnings</span></button>
         </nav>`;
 
       if (ui.showSettings) {
+        const curTheme = document.body.getAttribute("data-theme");
         html += `
-          <div class="modal-backdrop" id="settingsBg">
-            <div class="modal-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;"><h3>⚙️ Settings</h3><button type="button" id="closeSettings" class="icon-btn">✕</button></div>
+          <div class="backdrop" id="settingsBg">
+            <div class="modal">
+              <div style="display:flex;justify-content:space-between;align-items:center;"><h3>⚙️ Settings</h3><button type="button" id="closeSettings" class="btn secondary sm">✕</button></div>
               <div class="card-soft">
-                <div class="tiny-caps">15 THEMES</div>
+                <div class="muted">Profile (${esc(maskEmail(ui.user?.email || "guest@local"))})</div>
+                <div style="display:flex;gap:8px;align-items:center;margin:8px 0;">
+                  ${avatarHtml}
+                  <input class="input" type="file" id="avatarFile" accept="image/*" />
+                </div>
+                <input class="input" id="profName" value="${esc(store.profile.name)}" placeholder="Your Name" style="margin-bottom:6px;" />
+                <input class="input" id="profDob" type="date" value="${esc(store.profile.dob)}" />
+                <button type="button" id="saveProfileBtn" class="btn primary sm" style="margin-top:7px;">Save Profile</button>
+              </div>
+              <div class="card-soft">
+                <div class="muted">10 Realistic 3D Themes</div>
                 <div class="theme-grid">
-                  ${THEMES.map(([id, label]) => `<button type="button" class="btn ${theme===id?'primary':'secondary'} sm" data-theme="${id}">${label}</button>`).join("")}
+                  ${THEMES.map(([id, label]) => `<button type="button" class="btn ${curTheme===id?"primary":"secondary"} sm" data-theme="${id}">${label}</button>`).join("")}
                 </div>
               </div>
-              <div class="card-soft" style="display:flex;flex-direction:column;gap:8px;">
-                <div class="tiny-caps">4-DIGIT APP LOCK PIN</div>
-                <div style="display:flex;gap:6px;">
-                  <input class="input" id="setPinInput" type="password" inputmode="numeric" maxlength="4" value="${esc(ui.pinInput)}" placeholder="4-digit PIN" />
-                  <button type="button" id="savePinBtn" class="btn primary">Save</button>
-                </div>
-                ${data.pin ? `<button type="button" id="removePinBtn" class="btn danger sm">Remove PIN</button>` : ""}
+              <div class="card-soft" style="display:flex;flex-direction:column;gap:7px;">
+                <div class="muted">App PIN Lock (${store.pin ? "Active" : "Off"})</div>
+                ${!store.pin
+                  ? `<div style="display:flex;gap:6px;"><input class="input" id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="Set new PIN" /><button type="button" id="setPinBtn" class="btn success sm">Enable PIN</button></div>`
+                  : `<div style="display:flex;gap:6px;"><input class="input" id="oldPin" type="password" inputmode="numeric" placeholder="Current PIN" /><input class="input" id="chgPin" type="password" inputmode="numeric" placeholder="New PIN (blank=off)" /><button type="button" id="updPinBtn" class="btn warning sm">Update/Off</button></div>`
+                }
+                <button type="button" id="btnNotifyPerm" class="btn secondary sm">🔔 Enable Browser Notifications</button>
               </div>
-              ${ui.user ? `
-                <div class="card-soft" style="display:flex;flex-direction:column;gap:8px;">
-                  <div class="tiny-caps">ACCOUNT PASSWORD</div>
-                  <div style="display:flex;gap:6px;">
-                    <input class="input" id="newPassInput" type="password" minlength="6" value="${esc(ui.newPassInput)}" placeholder="New password" />
-                    <button type="button" id="changePassBtn" class="btn warning">Update</button>
-                  </div>
-                </div>` : ""}
-              <button type="button" id="settingsLogout" class="btn danger">Logout</button>
             </div>
           </div>`;
       }
 
       if (ui.modal?.type === "stock") {
         const s = ui.modal.item;
-        html += `<div class="modal-backdrop" id="modalBg"><form id="formStock" class="modal-box">
-          <h3>${s ? "Edit Stock" : "Add Stock"}</h3>
-          <input class="input" id="stkName" value="${esc(s?.name||'')}" placeholder="Product Name" required />
-          <input class="input" id="stkQty" type="number" value="${s?.qty??1}" placeholder="Qty" required />
-          <input class="input" id="stkPrice" type="number" value="${s?.price??''}" placeholder="Price (₹)" required />
-          <button type="submit" class="btn primary">Save</button>
-        </form></div>`;
+        html += `
+          <div class="backdrop" id="modalBg"><form id="stockForm" class="modal">
+            <h3>${s ? "Edit Stock" : "Add Stock"}</h3>
+            <input class="input" id="stkName" value="${esc(s?.name || "")}" placeholder="Item Name" required />
+            <input class="input" id="stkQty" type="number" value="${s?.qty ?? 1}" placeholder="Quantity" required />
+            <input class="input" id="stkMin" type="number" value="${s?.minQty ?? 2}" placeholder="Low Stock Alert Qty" required />
+            <input class="input" id="stkPrice" type="number" value="${s?.price ?? ""}" placeholder="Price (₹)" required />
+            <button type="submit" class="btn primary">Save</button>
+          </form></div>`;
       }
 
       if (ui.modal?.type === "order") {
-        html += `<div class="modal-backdrop" id="modalBg"><form id="formOrder" class="modal-box">
-          <h3>Add Order</h3>
-          <input class="input" id="ordCust" placeholder="Customer / Order Name" required />
-          <input class="input" id="ordAmt" type="number" placeholder="Amount (₹)" required />
-          <textarea class="input" id="ordDesc" rows="3" placeholder="Description"></textarea>
-          <select id="ordStatus"><option value="Pending">Pending</option><option value="Delivered">Delivered</option></select>
-          <input class="input" id="ordImgs" type="file" accept="image/*" multiple />
-          <div id="ordPreview" class="thumb-grid">${ui.draftImages.map(src => `<img src="${src}" />`).join("")}</div>
-          <button type="submit" class="btn primary">Save Order</button>
-        </form></div>`;
+        html += `
+          <div class="backdrop" id="modalBg"><form id="orderForm" class="modal">
+            <h3>Add Order</h3>
+            <input class="input" id="ordCust" placeholder="Customer / Order Name" required />
+            <input class="input" id="ordAmt" type="number" placeholder="Amount (₹)" required />
+            <label class="muted">Delivery Date</label>
+            <input class="input" id="ordDelDate" type="date" value="${todayISO()}" />
+            <label class="muted">Next Order Gap (Days after Delivered)</label>
+            <input class="input" id="ordGap" type="number" min="0" value="0" placeholder="e.g. 3" />
+            <textarea class="input" id="ordDesc" rows="3" placeholder="Description"></textarea>
+            <select id="ordStatus"><option value="Pending">Pending</option><option value="Delivered">Delivered</option></select>
+            <label class="muted">Upload Unlimited Photos</label>
+            <input class="input" id="ordPhotos" type="file" accept="image/*" multiple />
+            <div class="thumbs">${ui.draftImages.map((src) => `<img src="${src}" />`).join("")}</div>
+            <button type="submit" class="btn primary">Save Order</button>
+          </form></div>`;
       }
 
       root.innerHTML = html;
-      bindAppEvents();
+      bindApp();
     }
 
-    function bindAuthEvents() {
-      document.getElementById("modeLogin").onclick = () => { ui.authMode = "login"; ui.authError = ""; render(); };
-      document.getElementById("modeSignup").onclick = () => { ui.authMode = "signup"; ui.authError = ""; render(); };
-      document.getElementById("authEmail").oninput = (e) => { ui.authEmail = e.target.value; };
-      document.getElementById("authPass").oninput = (e) => { ui.authPass = e.target.value; };
-
-      document.getElementById("btnGoogleLogin").onclick = async () => {
+    function bindAuth() {
+      document.getElementById("tabLogin").onclick = () => { ui.authMode = "login"; ui.authError = ""; render(); };
+      document.getElementById("tabSignup").onclick = () => { ui.authMode = "signup"; ui.authError = ""; render(); };
+      document.getElementById("btnGoogle").onclick = async () => {
         ui.authError = "";
         try { await signInWithPopup(auth, googleProvider); }
-        catch (err) { ui.authError = err.message || "Google sign-in failed"; render(); }
+        catch (err) { ui.authError = err.message; render(); }
       };
-
-      document.getElementById("emailAuthForm").onsubmit = async (e) => {
+      document.getElementById("authForm").onsubmit = async (e) => {
         e.preventDefault(); ui.authError = "";
+        const em = document.getElementById("authEmail").value.trim();
+        const pw = document.getElementById("authPass").value;
         try {
-          if (ui.authMode === "login") await signInWithEmailAndPassword(auth, ui.authEmail.trim(), ui.authPass);
-          else await createUserWithEmailAndPassword(auth, ui.authEmail.trim(), ui.authPass);
-        } catch (err) { ui.authError = err.message || "Auth failed"; render(); }
+          if (ui.authMode === "login") await signInWithEmailAndPassword(auth, em, pw);
+          else await createUserWithEmailAndPassword(auth, em, pw);
+        } catch (err) { ui.authError = err.message; render(); }
       };
-
-      document.getElementById("btnForgotPass").onclick = async () => {
-        if (!ui.authEmail.trim()) return showToast("Pehle email likho");
-        try { await sendPasswordResetEmail(auth, ui.authEmail.trim()); showToast("Reset email sent"); }
-        catch (err) { showToast(err.message || "Reset failed"); }
+      document.getElementById("btnResetEmail").onclick = async () => {
+        const em = document.getElementById("authEmail").value.trim();
+        if (!em) return toast("Pehle email likho");
+        try { await sendPasswordResetEmail(auth, em); toast("Reset link email par bhej diya gaya"); }
+        catch (err) { toast(err.message); }
       };
-
-      document.getElementById("btnGuestEntry").onclick = async () => {
-        ui.guestMode = true; loadLocal(); await pullFromCloud(); render();
+      document.getElementById("btnGuest").onclick = () => {
+        ui.guest = true; ui.deviceUnlocked = true; loadLocal(); bindRealtimeCloud(); render();
       };
     }
 
     async function doLogout() {
-      ui.guestMode = false; ui.showSettings = false;
+      if (unsubCloud) { unsubCloud(); unsubCloud = null; }
+      ui.guest = false; ui.deviceUnlocked = false; ui.pinUnlocked = false; ui.showSettings = false;
       try { await signOut(auth); } catch {}
       render();
     }
 
-    function bindAppEvents() {
-      document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { ui.activeTab = b.getAttribute("data-tab"); render(); });
-      document.getElementById("topLogout")?.addEventListener("click", doLogout);
-      document.getElementById("settingsLogout")?.addEventListener("click", doLogout);
-      document.getElementById("btnSyncNow")?.addEventListener("click", async () => { await syncToCloud(); render(); showToast("Synced"); });
-      document.getElementById("openSettings")?.addEventListener("click", () => { ui.pinInput = data.pin || ""; ui.newPassInput = ""; ui.showSettings = true; render(); });
+    function saveCurrentSheetToRecords() {
+      const items = store.sheet.rows.filter((r) => String(r.item || "").trim() || Number(r.price) > 0);
+      if (!items.length) return false;
+      const total = items.reduce((s, r) => s + (parseFloat(r.price) || 0), 0);
+      store.records.unshift({ id: "rec_" + Date.now(), date: store.sheet.date || todayISO(), total, items });
+      return true;
+    }
+
+    function bindApp() {
+      document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => { ui.activeTab = b.getAttribute("data-tab"); render(); });
+      document.getElementById("btnLogout")?.addEventListener("click", doLogout);
+      document.getElementById("btnOpenSettings")?.addEventListener("click", () => { ui.showSettings = true; render(); });
       document.getElementById("closeSettings")?.addEventListener("click", () => { ui.showSettings = false; render(); });
       document.getElementById("settingsBg")?.addEventListener("click", (e) => { if (e.target.id === "settingsBg") { ui.showSettings = false; render(); } });
-      document.querySelectorAll("[data-theme]").forEach(b => b.onclick = () => { theme = b.getAttribute("data-theme"); applyTheme(); render(); });
 
-      document.getElementById("savePinBtn")?.addEventListener("click", async () => {
-        const p = (document.getElementById("setPinInput").value || "").replace(/\D/g,"");
-        if (p.length !== 4) return showToast("Enter 4-digit PIN");
-        data.pin = p; ui.pinUnlocked = true; await syncToCloud(); showToast("PIN saved"); render();
-      });
-      document.getElementById("removePinBtn")?.addEventListener("click", async () => {
-        data.pin = ""; ui.pinInput = ""; await syncToCloud(); showToast("PIN removed"); render();
-      });
-      document.getElementById("changePassBtn")?.addEventListener("click", async () => {
-        const np = document.getElementById("newPassInput").value || "";
-        if (!ui.user || np.length < 6) return showToast("Min 6 chars required");
-        try { await updatePassword(ui.user, np); ui.newPassInput = ""; showToast("Password updated"); }
-        catch (err) { showToast(err.message || "Re-login required"); }
+      document.querySelectorAll("[data-theme]").forEach((b) => b.onclick = () => {
+        const t = b.getAttribute("data-theme");
+        document.body.setAttribute("data-theme", t);
+        localStorage.setItem("store_helper_theme_3d", t);
+        render();
       });
 
-      document.querySelectorAll("[data-s-id]").forEach(inp => inp.oninput = () => {
-        const row = data.sheet.rows.find(x => x.id === Number(inp.getAttribute("data-s-id")));
-        if (row) { row[inp.getAttribute("data-s-field")] = inp.value; saveLocal(); }
+      document.getElementById("avatarFile")?.addEventListener("change", async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        store.profile.avatar = await readImageBase64(f);
+        scheduleAutoSave(); toast("Profile picture updated"); render();
       });
-      document.querySelectorAll("[data-s-clear]").forEach(b => b.onclick = () => {
-        const row = data.sheet.rows.find(x => x.id === Number(b.getAttribute("data-s-clear")));
-        if (row) { row.item = ""; row.qty = ""; row.price = ""; saveLocal(); render(); }
-      });
-      document.getElementById("btnAddRow")?.addEventListener("click", () => { data.sheet.rows.push({ id: data.sheet.rows.length + 1, item: "", qty: "", price: "" }); saveLocal(); render(); });
 
-      const saveDayInternal = async (showMsg) => {
-        const items = data.sheet.rows.filter(r => r.item.trim() || (parseFloat(r.price)||0) > 0);
-        if (!items.length) { if (showMsg) showToast("Nothing to save."); return false; }
-        const total = items.reduce((s,r) => s + (parseFloat(r.price)||0), 0);
-        data.records.unshift({ id: "rec_"+Date.now(), date: data.sheet.date, total, items });
-        await syncToCloud();
-        if (showMsg) showToast("Day saved");
-        return true;
-      };
-      document.getElementById("btnSaveDay")?.addEventListener("click", async () => { await saveDayInternal(true); render(); });
-      document.getElementById("btnNewDayAuto")?.addEventListener("click", async () => { await saveDayInternal(false); data.sheet = { date: todayStr(), rows: makeSheetRows(30) }; await syncToCloud(); showToast("New Day started"); render(); });
-      document.querySelectorAll("[data-rec-del]").forEach(b => b.onclick = async () => { data.records = data.records.filter(x => x.id !== b.getAttribute("data-rec-del")); await syncToCloud(); render(); });
+      document.getElementById("saveProfileBtn")?.addEventListener("click", () => {
+        store.profile.name = document.getElementById("profName").value.trim();
+        store.profile.dob = document.getElementById("profDob").value || "";
+        scheduleAutoSave(); toast("Profile saved"); render();
+      });
+
+      document.getElementById("setPinBtn")?.addEventListener("click", () => {
+        const p = (document.getElementById("newPin").value || "").trim();
+        if (p.length < 4) return toast("Min 4-digit PIN daalo");
+        store.pin = p; ui.pinUnlocked = true; scheduleAutoSave(); toast("PIN enabled"); render();
+      });
+
+      document.getElementById("updPinBtn")?.addEventListener("click", () => {
+        const oldP = document.getElementById("oldPin").value;
+        const newP = document.getElementById("chgPin").value.trim();
+        if (oldP !== store.pin) return toast("Purana PIN galat hai");
+        store.pin = newP; ui.pinUnlocked = true; scheduleAutoSave();
+        toast(newP ? "PIN changed" : "PIN deactivated"); render();
+      });
+
+      document.getElementById("btnNotifyPerm")?.addEventListener("click", async () => {
+        if (!("Notification" in window)) return toast("Browser notification support nahi karta");
+        const perm = await Notification.requestPermission();
+        toast(perm === "granted" ? "Notifications enabled" : "Permission denied");
+      });
+
+      document.querySelectorAll("[data-sr]").forEach((inp) => inp.oninput = () => {
+        const row = store.sheet.rows.find((x) => x.id === Number(inp.getAttribute("data-sr")));
+        if (row) { row[inp.getAttribute("data-sf")] = inp.value; scheduleAutoSave(); }
+      });
+      document.querySelectorAll("[data-sclr]").forEach((b) => b.onclick = () => {
+        const row = store.sheet.rows.find((x) => x.id === Number(b.getAttribute("data-sclr")));
+        if (row) { row.item = ""; row.qty = ""; row.price = ""; scheduleAutoSave(); render(); }
+      });
+      document.getElementById("btnAddRow")?.addEventListener("click", () => {
+        store.sheet.rows.push({ id: store.sheet.rows.length + 1, item: "", qty: "", price: "" });
+        scheduleAutoSave(); render();
+      });
+      document.getElementById("btnSaveDay")?.addEventListener("click", () => {
+        if (saveCurrentSheetToRecords()) { scheduleAutoSave(); toast("Day saved"); render(); }
+        else toast("Kuch likha nahi hai");
+      });
+      document.getElementById("btnNewDay")?.addEventListener("click", () => {
+        const saved = saveCurrentSheetToRecords();
+        store.sheet = { date: todayISO(), rows: makeRows(30) };
+        scheduleAutoSave();
+        toast(saved ? "Purana day auto-save ho gaya, new day shuru" : "New day shuru");
+        render();
+      });
+
+      document.getElementById("btnExportCsv")?.addEventListener("click", exportRecordsExcelCSV);
+      document.querySelectorAll("[data-rdel]").forEach((b) => b.onclick = () => {
+        store.records = store.records.filter((x) => x.id !== b.getAttribute("data-rdel"));
+        scheduleAutoSave(); render();
+      });
 
       document.getElementById("btnAddStock")?.addEventListener("click", () => { ui.modal = { type: "stock", item: null }; render(); });
-      document.querySelectorAll("[data-stk-edit]").forEach(b => b.onclick = () => { ui.modal = { type: "stock", item: data.stocks.find(x => x.id === b.getAttribute("data-stk-edit")) }; render(); });
-      document.querySelectorAll("[data-stk-del]").forEach(b => b.onclick = async () => { data.stocks = data.stocks.filter(x => x.id !== b.getAttribute("data-stk-del")); await syncToCloud(); render(); });
+      document.querySelectorAll("[data-sedit]").forEach((b) => b.onclick = () => {
+        ui.modal = { type: "stock", item: store.stocks.find((x) => x.id === b.getAttribute("data-sedit")) }; render();
+      });
+      document.querySelectorAll("[data-sdel]").forEach((b) => b.onclick = () => {
+        store.stocks = store.stocks.filter((x) => x.id !== b.getAttribute("data-sdel"));
+        scheduleAutoSave(); render();
+      });
 
       document.getElementById("btnAddOrder")?.addEventListener("click", () => { ui.draftImages = []; ui.modal = { type: "order" }; render(); });
-      document.querySelectorAll("[data-of]").forEach(b => b.onclick = () => { ui.orderFilter = b.getAttribute("data-of"); render(); });
-      document.querySelectorAll("[data-ord-toggle]").forEach(b => b.onclick = async () => { const o = data.orders.find(x => x.id === b.getAttribute("data-ord-toggle")); if (o) { o.status = o.status === "Pending" ? "Delivered" : "Pending"; await syncToCloud(); render(); } });
-      document.querySelectorAll("[data-ord-del]").forEach(b => b.onclick = async () => { data.orders = data.orders.filter(x => x.id !== b.getAttribute("data-ord-del")); await syncToCloud(); render(); });
+      document.querySelectorAll("[data-of]").forEach((b) => b.onclick = () => { ui.orderFilter = b.getAttribute("data-of"); render(); });
+      document.querySelectorAll("[data-otog]").forEach((b) => b.onclick = () => {
+        const o = store.orders.find((x) => x.id === b.getAttribute("data-otog"));
+        if (!o) return;
+        o.status = o.status === "Pending" ? "Delivered" : "Pending";
+        if (o.status === "Delivered") o.deliveredAt = todayISO();
+        scheduleAutoSave(); render();
+      });
+      document.querySelectorAll("[data-odel]").forEach((b) => b.onclick = () => {
+        store.orders = store.orders.filter((x) => x.id !== b.getAttribute("data-odel"));
+        scheduleAutoSave(); render();
+      });
 
       document.getElementById("pdfPending")?.addEventListener("click", () => downloadOrdersPDF("pending"));
       document.getElementById("pdfDelivered")?.addEventListener("click", () => downloadOrdersPDF("delivered"));
       document.getElementById("pdfAll")?.addEventListener("click", () => downloadOrdersPDF("all"));
 
       document.getElementById("modalBg")?.addEventListener("click", (e) => { if (e.target.id === "modalBg") { ui.modal = null; render(); } });
-      document.getElementById("formStock")?.addEventListener("submit", async (e) => {
+
+      document.getElementById("stockForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("stkName").value.trim();
         const qty = Math.max(0, parseInt(document.getElementById("stkQty").value || "0", 10));
+        const minQty = Math.max(0, parseInt(document.getElementById("stkMin").value || "2", 10));
         const price = Math.max(0, parseFloat(document.getElementById("stkPrice").value || "0"));
-        if (ui.modal.item) { ui.modal.item.name = name; ui.modal.item.qty = qty; ui.modal.item.price = price; }
-        else data.stocks.unshift({ id: "stk_"+Date.now(), name, qty, price });
-        ui.modal = null; await syncToCloud(); showToast("Stock saved"); render();
+        if (ui.modal.item) { Object.assign(ui.modal.item, { name, qty, minQty, price }); }
+        else store.stocks.unshift({ id: "stk_" + Date.now(), name, qty, minQty, price });
+        ui.modal = null; scheduleAutoSave(); toast("Stock saved"); render();
       });
 
-      document.getElementById("ordImgs")?.addEventListener("change", async (e) => {
-        const files = Array.from(e.target.files).slice(0, 5);
-        if (e.target.files.length > 5) showToast("Max 5 images allowed");
-        ui.draftImages = [];
-        for (const f of files) ui.draftImages.push(await compressImage(f));
-        render();
+      document.getElementById("ordPhotos")?.addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        for (const f of files) ui.draftImages.push(await readImageBase64(f));
+        toast(`${files.length} photo(s) attached`); render();
       });
 
-      document.getElementById("formOrder")?.addEventListener("submit", async (e) => {
+      document.getElementById("orderForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        data.orders.unshift({
-          id: "ord_"+Date.now(), date: todayStr(),
+        const status = document.getElementById("ordStatus").value;
+        store.orders.unshift({
+          id: "ord_" + Date.now(),
+          date: todayISO(),
           customer: document.getElementById("ordCust").value.trim(),
           amount: Math.max(0, parseFloat(document.getElementById("ordAmt").value || "0")),
+          deliveryDate: document.getElementById("ordDelDate").value || "",
+          nextOrderGapDays: Math.max(0, parseInt(document.getElementById("ordGap").value || "0", 10)),
           description: document.getElementById("ordDesc").value.trim(),
-          status: document.getElementById("ordStatus").value,
+          status,
+          deliveredAt: status === "Delivered" ? todayISO() : "",
           images: ui.draftImages
         });
-        ui.draftImages = []; ui.modal = null; await syncToCloud(); showToast("Order saved"); render();
+        ui.draftImages = []; ui.modal = null; scheduleAutoSave(); toast("Order saved"); render();
       });
     }
 
-    onAuthStateChanged(auth, async (user) => {
+    const savedTheme = localStorage.getItem("store_helper_theme_3d");
+    if (savedTheme) document.body.setAttribute("data-theme", savedTheme);
+
+    onAuthStateChanged(auth, (user) => {
       ui.user = user || null;
       if (user) {
-        ui.guestMode = false;
+        ui.guest = false;
         loadLocal();
-        await pullFromCloud();
+        ui.deviceUnlocked = !store.profile.appPasswordHash;
+        ui.showOnboardingPass = !store.profile.appPasswordHash;
+        bindRealtimeCloud();
       }
       render();
     });
@@ -681,3 +933,4 @@
   </script>
 </body>
 </html>
+
