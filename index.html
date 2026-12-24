@@ -9,31 +9,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --bg-outer: #05080d;
-      --bg-app: #090e16;
-      --bg-header: #0d1420;
-      --bg-card: #121b2b;
-      --bg-card-soft: #182438;
-      --bg-input: #0b121d;
-      --border-color: #24334d;
-      --border-strong: #374e75;
-      --text-main: #f3f6fb;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-text: #04131c;
-      --btn-sec-bg: #1e2d45;
-      --btn-sec-text: #e2e8f0;
-      --nav-bg: #0d1420;
-      --nav-active-bg: #1d4ed8;
-      --nav-active-text: #ffffff;
-      --danger: #ef4444;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --blur: 0px;
+      --bg-outer: #05080d; --bg-app: #090e16; --bg-header: #0d1420; --bg-card: #121b2b;
+      --bg-card-soft: #182438; --bg-input: #0b121d; --border-color: #24334d; --border-strong: #374e75;
+      --text-main: #f3f6fb; --text-muted: #94a3b8; --accent: #38bdf8; --accent-text: #04131c;
+      --btn-sec-bg: #1e2d45; --btn-sec-text: #e2e8f0; --nav-bg: #0d1420; --nav-active-bg: #1d4ed8;
+      --nav-active-text: #ffffff; --danger: #ef4444; --success: #22c55e; --warning: #f59e0b;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35); --blur: 0px;
     }
-
-    body[data-theme="night"] {}
     body[data-theme="day"] {
       --bg-outer: #e2e8f0; --bg-app: #f8fafc; --bg-header: #ffffff; --bg-card: #ffffff;
       --bg-card-soft: #f1f5f9; --bg-input: #ffffff; --border-color: #cbd5e1; --border-strong: #94a3b8;
@@ -47,68 +29,18 @@
       --bg-input: rgba(11, 18, 34, 0.68); --border-color: rgba(255,255,255,0.18); --border-strong: rgba(196,181,253,0.38);
       --accent: #a5b4fc; --accent-text: #0b1021; --nav-bg: rgba(13, 20, 32, 0.75); --nav-active-bg: #6366f1; --blur: 18px;
     }
-    body[data-theme="emerald"] {
-      --bg-outer: #021c17; --bg-app: #042f2e; --bg-header: #064e3b; --bg-card: #065f46; --bg-card-soft: #0f766e;
-      --bg-input: #022c22; --border-color: #14b8a6; --border-strong: #5eead4; --text-main: #ecfdf5; --text-muted: #99f6e4;
-      --accent: #34d399; --accent-text: #022c22; --nav-bg: #064e3b; --nav-active-bg: #10b981; --nav-active-text: #022c22;
-    }
-    body[data-theme="sunset"] {
-      --bg-outer: #1c0d14; --bg-app: #281124; --bg-header: #3b152c; --bg-card: #4a1931; --bg-card-soft: #63213c;
-      --bg-input: #1e0b19; --border-color: #fb7185; --border-strong: #fdba74; --accent: #fb923c; --accent-text: #1c1917;
-      --nav-bg: #3b152c; --nav-active-bg: #f97316; --nav-active-text: #1c1917;
-    }
-    body[data-theme="cyber"] {
-      --bg-outer: #04040c; --bg-app: #09091a; --bg-header: #11112e; --bg-card: #16163a; --bg-card-soft: #212152;
-      --bg-input: #070714; --border-color: #4f46e5; --border-strong: #22d3ee; --accent: #22d3ee; --accent-text: #04131c;
-      --nav-bg: #11112e; --nav-active-bg: #ec4899; --nav-active-text: #ffffff;
-    }
-    body[data-theme="rose"] {
-      --bg-outer: #1f1218; --bg-app: #2c1822; --bg-header: #3d2130; --bg-card: #4d293c; --bg-card-soft: #63364e;
-      --bg-input: #1d0f16; --border-color: #f472b6; --border-strong: #fbcfe8; --accent: #f472b6; --accent-text: #250b18;
-      --nav-bg: #3d2130; --nav-active-bg: #db2777; --nav-active-text: #ffffff;
-    }
-    body[data-theme="ocean"] {
-      --bg-outer: #03121d; --bg-app: #061d2e; --bg-header: #0b2d45; --bg-card: #0f3b5c; --bg-card-soft: #164e78;
-      --bg-input: #041522; --border-color: #0284c7; --border-strong: #7dd3fc; --accent: #38bdf8; --accent-text: #04131c;
-      --nav-bg: #0b2d45; --nav-active-bg: #0284c7; --nav-active-text: #ffffff;
-    }
-    body[data-theme="violet"] {
-      --bg-outer: #120b24; --bg-app: #1b1036; --bg-header: #291752; --bg-card: #361f6b; --bg-card-soft: #482b8c;
-      --bg-input: #120926; --border-color: #8b5cf6; --border-strong: #c4b5fd; --accent: #c084fc; --accent-text: #18082b;
-      --nav-bg: #291752; --nav-active-bg: #7c3aed; --nav-active-text: #ffffff;
-    }
-    body[data-theme="mint"] {
-      --bg-outer: #d1fae5; --bg-app: #ecfdf5; --bg-header: #ffffff; --bg-card: #ffffff; --bg-card-soft: #d1fae5;
-      --bg-input: #f0fdf4; --border-color: #6ee7b7; --border-strong: #059669; --text-main: #064e3b; --text-muted: #047857;
-      --accent: #059669; --accent-text: #ffffff; --btn-sec-bg: #a7f3d0; --btn-sec-text: #064e3b; --nav-bg: #ffffff; --nav-active-bg: #059669; --nav-active-text: #ffffff;
-      --shadow-card: 0 6px 18px rgba(6, 78, 59, 0.08);
-    }
-    body[data-theme="amber"] {
-      --bg-outer: #1c1506; --bg-app: #291f0a; --bg-header: #3b2c0e; --bg-card: #4a3712; --bg-card-soft: #614818;
-      --bg-input: #1c1405; --border-color: #d97706; --border-strong: #fcd34d; --accent: #fbbf24; --accent-text: #1c1405;
-      --nav-bg: #3b2c0e; --nav-active-bg: #d97706; --nav-active-text: #ffffff;
-    }
-    body[data-theme="crimson"] {
-      --bg-outer: #1c070b; --bg-app: #290a11; --bg-header: #3d0f19; --bg-card: #4f1421; --bg-card-soft: #691b2c;
-      --bg-input: #1a060a; --border-color: #e11d48; --border-strong: #fda4af; --accent: #fb7185; --accent-text: #24040a;
-      --nav-bg: #3d0f19; --nav-active-bg: #be123c; --nav-active-text: #ffffff;
-    }
-    body[data-theme="nord"] {
-      --bg-outer: #1e2430; --bg-app: #242933; --bg-header: #2e3440; --bg-card: #3b4252; --bg-card-soft: #434c5e;
-      --bg-input: #1f242e; --border-color: #4c566a; --border-strong: #88c0d0; --accent: #88c0d0; --accent-text: #1e2430;
-      --nav-bg: #2e3440; --nav-active-bg: #5e81ac; --nav-active-text: #eceff4;
-    }
-    body[data-theme="sakura"] {
-      --bg-outer: #fce7f3; --bg-app: #fdf2f8; --bg-header: #ffffff; --bg-card: #ffffff; --bg-card-soft: #fce7f3;
-      --bg-input: #fff1f2; --border-color: #f9a8d4; --border-strong: #db2777; --text-main: #4a042b; --text-muted: #831843;
-      --accent: #db2777; --accent-text: #ffffff; --btn-sec-bg: #fbcfe8; --btn-sec-text: #4a042b; --nav-bg: #ffffff; --nav-active-bg: #db2777; --nav-active-text: #ffffff;
-      --shadow-card: 0 6px 18px rgba(131, 24, 67, 0.08);
-    }
-    body[data-theme="mocha"] {
-      --bg-outer: #1a120d; --bg-app: #261b14; --bg-header: #36261d; --bg-card: #473226; --bg-card-soft: #5c4233;
-      --bg-input: #19110c; --border-color: #a16207; --border-strong: #fed7aa; --accent: #fdba74; --accent-text: #1f140e;
-      --nav-bg: #36261d; --nav-active-bg: #b45309; --nav-active-text: #ffffff;
-    }
+    body[data-theme="emerald"] { --bg-outer: #021c17; --bg-app: #042f2e; --bg-header: #064e3b; --bg-card: #065f46; --bg-card-soft: #0f766e; --bg-input: #022c22; --border-color: #14b8a6; --text-main: #ecfdf5; --text-muted: #99f6e4; --accent: #34d399; --accent-text: #022c22; --nav-bg: #064e3b; --nav-active-bg: #10b981; --nav-active-text: #022c22; }
+    body[data-theme="sunset"] { --bg-outer: #1c0d14; --bg-app: #281124; --bg-header: #3b152c; --bg-card: #4a1931; --bg-card-soft: #63213c; --bg-input: #1e0b19; --border-color: #fb7185; --accent: #fb923c; --accent-text: #1c1917; --nav-bg: #3b152c; --nav-active-bg: #f97316; --nav-active-text: #1c1917; }
+    body[data-theme="cyber"] { --bg-outer: #04040c; --bg-app: #09091a; --bg-header: #11112e; --bg-card: #16163a; --bg-card-soft: #212152; --bg-input: #070714; --border-color: #4f46e5; --accent: #22d3ee; --accent-text: #04131c; --nav-bg: #11112e; --nav-active-bg: #ec4899; --nav-active-text: #ffffff; }
+    body[data-theme="rose"] { --bg-outer: #1f1218; --bg-app: #2c1822; --bg-header: #3d2130; --bg-card: #4d293c; --bg-card-soft: #63364e; --bg-input: #1d0f16; --border-color: #f472b6; --accent: #f472b6; --accent-text: #250b18; --nav-bg: #3d2130; --nav-active-bg: #db2777; --nav-active-text: #ffffff; }
+    body[data-theme="ocean"] { --bg-outer: #03121d; --bg-app: #061d2e; --bg-header: #0b2d45; --bg-card: #0f3b5c; --bg-card-soft: #164e78; --bg-input: #041522; --border-color: #0284c7; --accent: #38bdf8; --accent-text: #04131c; --nav-bg: #0b2d45; --nav-active-bg: #0284c7; --nav-active-text: #ffffff; }
+    body[data-theme="violet"] { --bg-outer: #120b24; --bg-app: #1b1036; --bg-header: #291752; --bg-card: #361f6b; --bg-card-soft: #482b8c; --bg-input: #120926; --border-color: #8b5cf6; --accent: #c084fc; --accent-text: #18082b; --nav-bg: #291752; --nav-active-bg: #7c3aed; --nav-active-text: #ffffff; }
+    body[data-theme="mint"] { --bg-outer: #d1fae5; --bg-app: #ecfdf5; --bg-header: #ffffff; --bg-card: #ffffff; --bg-card-soft: #d1fae5; --bg-input: #f0fdf4; --border-color: #6ee7b7; --text-main: #064e3b; --text-muted: #047857; --accent: #059669; --accent-text: #ffffff; --btn-sec-bg: #a7f3d0; --btn-sec-text: #064e3b; --nav-bg: #ffffff; --nav-active-bg: #059669; --nav-active-text: #ffffff; }
+    body[data-theme="amber"] { --bg-outer: #1c1506; --bg-app: #291f0a; --bg-header: #3b2c0e; --bg-card: #4a3712; --bg-card-soft: #614818; --bg-input: #1c1405; --border-color: #d97706; --accent: #fbbf24; --accent-text: #1c1405; --nav-bg: #3b2c0e; --nav-active-bg: #d97706; --nav-active-text: #ffffff; }
+    body[data-theme="crimson"] { --bg-outer: #1c070b; --bg-app: #290a11; --bg-header: #3d0f19; --bg-card: #4f1421; --bg-card-soft: #691b2c; --bg-input: #1a060a; --border-color: #e11d48; --accent: #fb7185; --accent-text: #24040a; --nav-bg: #3d0f19; --nav-active-bg: #be123c; --nav-active-text: #ffffff; }
+    body[data-theme="nord"] { --bg-outer: #1e2430; --bg-app: #242933; --bg-header: #2e3440; --bg-card: #3b4252; --bg-card-soft: #434c5e; --bg-input: #1f242e; --border-color: #4c566a; --accent: #88c0d0; --accent-text: #1e2430; --nav-bg: #2e3440; --nav-active-bg: #5e81ac; --nav-active-text: #eceff4; }
+    body[data-theme="sakura"] { --bg-outer: #fce7f3; --bg-app: #fdf2f8; --bg-header: #ffffff; --bg-card: #ffffff; --bg-card-soft: #fce7f3; --bg-input: #fff1f2; --border-color: #f9a8d4; --text-main: #4a042b; --text-muted: #831843; --accent: #db2777; --accent-text: #ffffff; --btn-sec-bg: #fbcfe8; --btn-sec-text: #4a042b; --nav-bg: #ffffff; --nav-active-bg: #db2777; --nav-active-text: #ffffff; }
+    body[data-theme="mocha"] { --bg-outer: #1a120d; --bg-app: #261b14; --bg-header: #36261d; --bg-card: #473226; --bg-card-soft: #5c4233; --bg-input: #19110c; --border-color: #a16207; --accent: #fdba74; --accent-text: #1f140e; --nav-bg: #36261d; --nav-active-bg: #b45309; --nav-active-text: #ffffff; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg-outer); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; }
@@ -144,7 +76,7 @@
     .nav-btn { background: transparent; border: none; color: var(--text-muted); padding: 6px 2px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; cursor: pointer; }
     .nav-btn.active { background: var(--nav-active-bg); color: var(--nav-active-text); font-weight: 700; }
     .auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .auth-card { width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+    .auth-card { width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
     .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 10px 0; }
     .pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--border-strong); }
     .pin-dot.filled { background: var(--accent); border-color: var(--accent); }
@@ -156,6 +88,8 @@
     .thumb-grid img { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color); }
     .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #f8fafc; border: 1px solid #38bdf8; padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 90; }
     .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .divider { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 11px; margin: 2px 0; }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border-color); }
   </style>
 </head>
 <body data-theme="glass">
@@ -163,6 +97,11 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup,
+      signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      sendPasswordResetEmail, updatePassword
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -176,7 +115,9 @@
     };
 
     const fbApp = initializeApp(firebaseConfig);
+    const auth = getAuth(fbApp);
     const db = getFirestore(fbApp);
+    const googleProvider = new GoogleAuthProvider();
 
     const THEMES = [
       ["glass", "Glass Calc"], ["night", "Night"], ["day", "Day"],
@@ -186,9 +127,8 @@
       ["nord", "Nord Ice"], ["sakura", "Sakura"], ["mocha", "Mocha"]
     ];
 
-    const STORAGE_KEY = "store_helper_guest_v2";
+    const GUEST_KEY = "store_helper_guest_v2";
     const THEME_KEY = "store_helper_theme_v2";
-    const CLOUD_DOC_ID = "guest_shared_ledger";
 
     function todayStr() {
       return new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
@@ -200,48 +140,58 @@
       return {
         pin: "",
         sheet: { date: todayStr(), rows: makeSheetRows(30) },
-        records: [],
-        stocks: [],
-        orders: []
+        records: [], stocks: [], orders: []
       };
     }
 
     let data = defaultData();
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && typeof saved === "object") data = { ...defaultData(), ...saved };
-    } catch {}
-
     let theme = localStorage.getItem(THEME_KEY) || "glass";
-    function applyTheme() {
-      document.body.setAttribute("data-theme", theme);
-      localStorage.setItem(THEME_KEY, theme);
-    }
+    function applyTheme() { document.body.setAttribute("data-theme", theme); localStorage.setItem(THEME_KEY, theme); }
     applyTheme();
 
     const ui = {
-      enteredGuest: false,
-      pinUnlocked: !data.pin,
+      user: null,
+      guestMode: false,
+      authMode: "login", // "login" | "signup"
+      authEmail: "",
+      authPass: "",
+      authError: "",
+      pinUnlocked: true,
       pinEntry: "",
       activeTab: "newday",
       orderFilter: "all",
       showSettings: false,
       pinInput: "",
+      newPassInput: "",
       modal: null,
       draftImages: [],
       toast: "",
       syncStatus: "Local"
     };
 
-    function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    function storageKey() { return ui.user ? `store_helper_user_${ui.user.uid}` : GUEST_KEY; }
+    function cloudDocId() { return ui.user ? `user_${ui.user.uid}` : "guest_shared_ledger"; }
+
+    function loadLocal() {
+      data = defaultData();
+      try {
+        const raw = JSON.parse(localStorage.getItem(storageKey()));
+        if (raw && typeof raw === "object") data = { ...defaultData(), ...raw };
+      } catch {}
+      ui.pinUnlocked = !data.pin;
     }
+
+    function saveLocal() { localStorage.setItem(storageKey(), JSON.stringify(data)); }
 
     async function syncToCloud() {
       saveLocal();
       try {
         ui.syncStatus = "Syncing...";
-        await setDoc(doc(db, "ledgers", CLOUD_DOC_ID), { ...data, updatedAt: Date.now() }, { merge: true });
+        await setDoc(doc(db, "ledgers", cloudDocId()), {
+          ...data,
+          email: ui.user?.email || "guest",
+          updatedAt: Date.now()
+        }, { merge: true });
         ui.syncStatus = "Cloud OK";
       } catch {
         ui.syncStatus = "Local Only";
@@ -250,19 +200,19 @@
 
     async function pullFromCloud() {
       try {
-        const snap = await getDoc(doc(db, "ledgers", CLOUD_DOC_ID));
+        const snap = await getDoc(doc(db, "ledgers", cloudDocId()));
         if (snap.exists()) {
-          const remote = snap.data();
+          const r = snap.data();
           data = {
-            pin: remote.pin || data.pin || "",
-            sheet: remote.sheet || data.sheet,
-            records: Array.isArray(remote.records) ? remote.records : data.records,
-            stocks: Array.isArray(remote.stocks) ? remote.stocks : data.stocks,
-            orders: Array.isArray(remote.orders) ? remote.orders : data.orders
+            pin: r.pin || data.pin || "",
+            sheet: r.sheet || data.sheet,
+            records: Array.isArray(r.records) ? r.records : data.records,
+            stocks: Array.isArray(r.stocks) ? r.stocks : data.stocks,
+            orders: Array.isArray(r.orders) ? r.orders : data.orders
           };
           saveLocal();
+          ui.pinUnlocked = !data.pin;
           ui.syncStatus = "Cloud OK";
-          showToast("Synced from Firebase");
         }
       } catch {
         ui.syncStatus = "Local Only";
@@ -271,10 +221,9 @@
 
     let toastTimer = null;
     function showToast(msg) {
-      ui.toast = msg;
-      render();
+      ui.toast = msg; render();
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { ui.toast = ""; render(); }, 2400);
+      toastTimer = setTimeout(() => { ui.toast = ""; render(); }, 2500);
     }
 
     const fmtINR = (n) => "₹" + (Number(n) || 0).toLocaleString("en-IN");
@@ -288,8 +237,7 @@
           img.onload = () => {
             const canvas = document.createElement("canvas");
             const scale = Math.min(1, 460 / img.width);
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
+            canvas.width = img.width * scale; canvas.height = img.height * scale;
             canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL("image/jpeg", 0.62));
           };
@@ -304,12 +252,10 @@
       const docPdf = new jsPDF();
       const list = filterType === "all" ? data.orders : data.orders.filter((o) => o.status.toLowerCase() === filterType);
       if (!list.length) return showToast(`No ${filterType} orders.`);
-
       let y = 14;
       docPdf.setFontSize(15);
       docPdf.text(`Store Helper - ${filterType.toUpperCase()} Orders`, 14, y);
       y += 9;
-
       list.forEach((o, i) => {
         if (y > 235) { docPdf.addPage(); y = 14; }
         docPdf.setFontSize(11);
@@ -321,7 +267,7 @@
           docPdf.text(lines, 14, y);
           y += lines.length * 4.8 + 2;
         }
-        if (o.images && o.images.length) {
+        if (o.images?.length) {
           let x = 14;
           o.images.forEach((imgData) => {
             if (x + 32 > 196) { x = 14; y += 35; }
@@ -330,9 +276,7 @@
             x += 34;
           });
           y += 37;
-        } else {
-          y += 3;
-        }
+        } else y += 3;
       });
       docPdf.save(`Store_Helper_${filterType}_orders.pdf`);
       showToast("PDF downloaded");
@@ -346,7 +290,7 @@
       const root = document.getElementById("app");
       let html = ui.toast ? `<div class="toast">${esc(ui.toast)}</div>` : "";
 
-      if (!ui.enteredGuest) {
+      if (!ui.user && !ui.guestMode) {
         html += `
           <div class="auth-wrap">
             <div class="auth-card">
@@ -354,19 +298,34 @@
                 ${logoSvg()}
                 <div style="text-align:left;">
                   <h1 style="font-size:21px;font-weight:800;">Store Helper</h1>
-                  <div class="muted">Firebase + Local</div>
+                  <div class="muted">Google • Email/Password • Guest</div>
                 </div>
               </div>
-              <button type="button" id="btnGuestEntry" class="btn primary" style="padding:13px;font-size:15px;">👤 Continue as Guest</button>
+
+              <button type="button" id="btnGoogleLogin" class="btn primary" style="padding:12px;">🔵 Sign in with Google</button>
+
+              <div class="divider">OR EMAIL / PASSWORD</div>
+
+              <div class="grid-2">
+                <button type="button" id="modeLogin" class="btn ${ui.authMode==='login'?'primary':'secondary'} sm">Login</button>
+                <button type="button" id="modeSignup" class="btn ${ui.authMode==='signup'?'primary':'secondary'} sm">Create Account</button>
+              </div>
+
+              <form id="emailAuthForm" style="display:flex;flex-direction:column;gap:8px;text-align:left;">
+                <input class="input" id="authEmail" type="email" value="${esc(ui.authEmail)}" placeholder="Email address" required />
+                <input class="input" id="authPass" type="password" value="${esc(ui.authPass)}" placeholder="Password (min 6 chars)" minlength="6" required />
+                <button type="submit" class="btn success">${ui.authMode === "login" ? "Login with Password" : "Sign Up & Set Password"}</button>
+              </form>
+
+              <button type="button" id="btnForgotPass" class="btn secondary sm">🔑 Forgot Password (Reset Email)</button>
+              ${ui.authError ? `<div style="color:var(--danger);font-size:12px;font-weight:700;">${esc(ui.authError)}</div>` : ""}
+
+              <div class="divider">OR</div>
+              <button type="button" id="btnGuestEntry" class="btn secondary">👤 Continue as Guest</button>
             </div>
           </div>`;
         root.innerHTML = html;
-        document.getElementById("btnGuestEntry").onclick = async () => {
-          ui.enteredGuest = true;
-          ui.pinUnlocked = !data.pin;
-          await pullFromCloud();
-          render();
-        };
+        bindAuthEvents();
         return;
       }
 
@@ -397,7 +356,7 @@
           }
           render();
         });
-        document.getElementById("pinLogout").onclick = () => { ui.enteredGuest = false; ui.pinEntry = ""; render(); };
+        document.getElementById("pinLogout").onclick = doLogout;
         return;
       }
 
@@ -406,13 +365,14 @@
       const delTotal = data.orders.filter(o => o.status === "Delivered").reduce((s,o) => s + (Number(o.amount)||0), 0);
       const pendTotal = data.orders.filter(o => o.status === "Pending").reduce((s,o) => s + (Number(o.amount)||0), 0);
       const stkTotal = data.stocks.reduce((s,x) => s + (Number(x.price)||0), 0);
+      const userLabel = ui.user ? (ui.user.email || ui.user.displayName || "Google User") : "Guest";
 
       html += `
         <header class="top-header">
-          <div class="brand-wrap">${logoSvg()}<div><div class="brand-title">Store Helper</div><div class="brand-sub">Guest • ${esc(ui.syncStatus)}</div></div></div>
+          <div class="brand-wrap">${logoSvg()}<div><div class="brand-title">Store Helper</div><div class="brand-sub">${esc(userLabel)} • ${esc(ui.syncStatus)}</div></div></div>
           <div class="header-actions">
             <button type="button" id="btnSyncNow" class="icon-btn">☁️ Sync</button>
-            <button type="button" id="openSettings" class="icon-btn">⚙️ Settings</button>
+            <button type="button" id="openSettings" class="icon-btn">⚙️</button>
             <button type="button" id="topLogout" class="icon-btn danger">Logout</button>
           </div>
         </header>
@@ -424,7 +384,7 @@
             <div class="tiny-caps">NEW DAY SHEET • ${esc(data.sheet.date)} (${data.sheet.rows.length} rows)</div>
             <div style="font-size:22px;font-weight:800;margin:4px 0 8px;">Total: ${fmtINR(sheetTotal)}</div>
             <div class="grid-3">
-              <button type="button" id="btnNewDayAuto" class="btn warning">+ New Day (Auto-Save)</button>
+              <button type="button" id="btnNewDayAuto" class="btn warning">+ New Day</button>
               <button type="button" id="btnSaveDay" class="btn success">💾 Save Day</button>
               <button type="button" id="btnAddRow" class="btn primary">+ Add Row</button>
             </div>
@@ -533,6 +493,14 @@
                 </div>
                 ${data.pin ? `<button type="button" id="removePinBtn" class="btn danger sm">Remove PIN</button>` : ""}
               </div>
+              ${ui.user ? `
+                <div class="card-soft" style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="tiny-caps">ACCOUNT PASSWORD</div>
+                  <div style="display:flex;gap:6px;">
+                    <input class="input" id="newPassInput" type="password" minlength="6" value="${esc(ui.newPassInput)}" placeholder="New password" />
+                    <button type="button" id="changePassBtn" class="btn warning">Update</button>
+                  </div>
+                </div>` : ""}
               <button type="button" id="settingsLogout" class="btn danger">Logout</button>
             </div>
           </div>`;
@@ -540,42 +508,75 @@
 
       if (ui.modal?.type === "stock") {
         const s = ui.modal.item;
-        html += `
-          <div class="modal-backdrop" id="modalBg"><form id="formStock" class="modal-box">
-            <h3>${s ? "Edit Stock" : "Add Stock"}</h3>
-            <input class="input" id="stkName" value="${esc(s?.name||'')}" placeholder="Product Name" required />
-            <input class="input" id="stkQty" type="number" value="${s?.qty??1}" placeholder="Qty" required />
-            <input class="input" id="stkPrice" type="number" value="${s?.price??''}" placeholder="Price (₹)" required />
-            <button type="submit" class="btn primary">Save</button>
-          </form></div>`;
+        html += `<div class="modal-backdrop" id="modalBg"><form id="formStock" class="modal-box">
+          <h3>${s ? "Edit Stock" : "Add Stock"}</h3>
+          <input class="input" id="stkName" value="${esc(s?.name||'')}" placeholder="Product Name" required />
+          <input class="input" id="stkQty" type="number" value="${s?.qty??1}" placeholder="Qty" required />
+          <input class="input" id="stkPrice" type="number" value="${s?.price??''}" placeholder="Price (₹)" required />
+          <button type="submit" class="btn primary">Save</button>
+        </form></div>`;
       }
 
       if (ui.modal?.type === "order") {
-        html += `
-          <div class="modal-backdrop" id="modalBg"><form id="formOrder" class="modal-box">
-            <h3>Add Order</h3>
-            <input class="input" id="ordCust" placeholder="Customer / Order Name" required />
-            <input class="input" id="ordAmt" type="number" placeholder="Amount (₹)" required />
-            <textarea class="input" id="ordDesc" rows="3" placeholder="Description (extra details)"></textarea>
-            <select id="ordStatus"><option value="Pending">Pending</option><option value="Delivered">Delivered</option></select>
-            <label class="muted">Upload up to 5 Images:</label>
-            <input class="input" id="ordImgs" type="file" accept="image/*" multiple />
-            <div id="ordPreview" class="thumb-grid">${ui.draftImages.map(src => `<img src="${src}" />`).join("")}</div>
-            <button type="submit" class="btn primary">Save Order</button>
-          </form></div>`;
+        html += `<div class="modal-backdrop" id="modalBg"><form id="formOrder" class="modal-box">
+          <h3>Add Order</h3>
+          <input class="input" id="ordCust" placeholder="Customer / Order Name" required />
+          <input class="input" id="ordAmt" type="number" placeholder="Amount (₹)" required />
+          <textarea class="input" id="ordDesc" rows="3" placeholder="Description"></textarea>
+          <select id="ordStatus"><option value="Pending">Pending</option><option value="Delivered">Delivered</option></select>
+          <input class="input" id="ordImgs" type="file" accept="image/*" multiple />
+          <div id="ordPreview" class="thumb-grid">${ui.draftImages.map(src => `<img src="${src}" />`).join("")}</div>
+          <button type="submit" class="btn primary">Save Order</button>
+        </form></div>`;
       }
 
       root.innerHTML = html;
-      bindEvents();
+      bindAppEvents();
     }
 
-    function bindEvents() {
+    function bindAuthEvents() {
+      document.getElementById("modeLogin").onclick = () => { ui.authMode = "login"; ui.authError = ""; render(); };
+      document.getElementById("modeSignup").onclick = () => { ui.authMode = "signup"; ui.authError = ""; render(); };
+      document.getElementById("authEmail").oninput = (e) => { ui.authEmail = e.target.value; };
+      document.getElementById("authPass").oninput = (e) => { ui.authPass = e.target.value; };
+
+      document.getElementById("btnGoogleLogin").onclick = async () => {
+        ui.authError = "";
+        try { await signInWithPopup(auth, googleProvider); }
+        catch (err) { ui.authError = err.message || "Google sign-in failed"; render(); }
+      };
+
+      document.getElementById("emailAuthForm").onsubmit = async (e) => {
+        e.preventDefault(); ui.authError = "";
+        try {
+          if (ui.authMode === "login") await signInWithEmailAndPassword(auth, ui.authEmail.trim(), ui.authPass);
+          else await createUserWithEmailAndPassword(auth, ui.authEmail.trim(), ui.authPass);
+        } catch (err) { ui.authError = err.message || "Auth failed"; render(); }
+      };
+
+      document.getElementById("btnForgotPass").onclick = async () => {
+        if (!ui.authEmail.trim()) return showToast("Pehle email likho");
+        try { await sendPasswordResetEmail(auth, ui.authEmail.trim()); showToast("Reset email sent"); }
+        catch (err) { showToast(err.message || "Reset failed"); }
+      };
+
+      document.getElementById("btnGuestEntry").onclick = async () => {
+        ui.guestMode = true; loadLocal(); await pullFromCloud(); render();
+      };
+    }
+
+    async function doLogout() {
+      ui.guestMode = false; ui.showSettings = false;
+      try { await signOut(auth); } catch {}
+      render();
+    }
+
+    function bindAppEvents() {
       document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { ui.activeTab = b.getAttribute("data-tab"); render(); });
-      const logout = () => { ui.enteredGuest = false; ui.showSettings = false; render(); };
-      document.getElementById("topLogout")?.addEventListener("click", logout);
-      document.getElementById("settingsLogout")?.addEventListener("click", logout);
+      document.getElementById("topLogout")?.addEventListener("click", doLogout);
+      document.getElementById("settingsLogout")?.addEventListener("click", doLogout);
       document.getElementById("btnSyncNow")?.addEventListener("click", async () => { await syncToCloud(); render(); showToast("Synced"); });
-      document.getElementById("openSettings")?.addEventListener("click", () => { ui.pinInput = data.pin || ""; ui.showSettings = true; render(); });
+      document.getElementById("openSettings")?.addEventListener("click", () => { ui.pinInput = data.pin || ""; ui.newPassInput = ""; ui.showSettings = true; render(); });
       document.getElementById("closeSettings")?.addEventListener("click", () => { ui.showSettings = false; render(); });
       document.getElementById("settingsBg")?.addEventListener("click", (e) => { if (e.target.id === "settingsBg") { ui.showSettings = false; render(); } });
       document.querySelectorAll("[data-theme]").forEach(b => b.onclick = () => { theme = b.getAttribute("data-theme"); applyTheme(); render(); });
@@ -588,6 +589,12 @@
       document.getElementById("removePinBtn")?.addEventListener("click", async () => {
         data.pin = ""; ui.pinInput = ""; await syncToCloud(); showToast("PIN removed"); render();
       });
+      document.getElementById("changePassBtn")?.addEventListener("click", async () => {
+        const np = document.getElementById("newPassInput").value || "";
+        if (!ui.user || np.length < 6) return showToast("Min 6 chars required");
+        try { await updatePassword(ui.user, np); ui.newPassInput = ""; showToast("Password updated"); }
+        catch (err) { showToast(err.message || "Re-login required"); }
+      });
 
       document.querySelectorAll("[data-s-id]").forEach(inp => inp.oninput = () => {
         const row = data.sheet.rows.find(x => x.id === Number(inp.getAttribute("data-s-id")));
@@ -597,10 +604,7 @@
         const row = data.sheet.rows.find(x => x.id === Number(b.getAttribute("data-s-clear")));
         if (row) { row.item = ""; row.qty = ""; row.price = ""; saveLocal(); render(); }
       });
-      document.getElementById("btnAddRow")?.addEventListener("click", () => {
-        data.sheet.rows.push({ id: data.sheet.rows.length + 1, item: "", qty: "", price: "" });
-        saveLocal(); render();
-      });
+      document.getElementById("btnAddRow")?.addEventListener("click", () => { data.sheet.rows.push({ id: data.sheet.rows.length + 1, item: "", qty: "", price: "" }); saveLocal(); render(); });
 
       const saveDayInternal = async (showMsg) => {
         const items = data.sheet.rows.filter(r => r.item.trim() || (parseFloat(r.price)||0) > 0);
@@ -612,56 +616,30 @@
         return true;
       };
       document.getElementById("btnSaveDay")?.addEventListener("click", async () => { await saveDayInternal(true); render(); });
-      document.getElementById("btnNewDayAuto")?.addEventListener("click", async () => {
-        await saveDayInternal(false);
-        data.sheet = { date: todayStr(), rows: makeSheetRows(30) };
-        await syncToCloud();
-        showToast("Auto-saved & New Day started");
-        render();
-      });
-
-      document.querySelectorAll("[data-rec-del]").forEach(b => b.onclick = async () => {
-        data.records = data.records.filter(x => x.id !== b.getAttribute("data-rec-del"));
-        await syncToCloud(); render();
-      });
+      document.getElementById("btnNewDayAuto")?.addEventListener("click", async () => { await saveDayInternal(false); data.sheet = { date: todayStr(), rows: makeSheetRows(30) }; await syncToCloud(); showToast("New Day started"); render(); });
+      document.querySelectorAll("[data-rec-del]").forEach(b => b.onclick = async () => { data.records = data.records.filter(x => x.id !== b.getAttribute("data-rec-del")); await syncToCloud(); render(); });
 
       document.getElementById("btnAddStock")?.addEventListener("click", () => { ui.modal = { type: "stock", item: null }; render(); });
-      document.querySelectorAll("[data-stk-edit]").forEach(b => b.onclick = () => {
-        const item = data.stocks.find(x => x.id === b.getAttribute("data-stk-edit"));
-        ui.modal = { type: "stock", item }; render();
-      });
-      document.querySelectorAll("[data-stk-del]").forEach(b => b.onclick = async () => {
-        data.stocks = data.stocks.filter(x => x.id !== b.getAttribute("data-stk-del"));
-        await syncToCloud(); render();
-      });
+      document.querySelectorAll("[data-stk-edit]").forEach(b => b.onclick = () => { ui.modal = { type: "stock", item: data.stocks.find(x => x.id === b.getAttribute("data-stk-edit")) }; render(); });
+      document.querySelectorAll("[data-stk-del]").forEach(b => b.onclick = async () => { data.stocks = data.stocks.filter(x => x.id !== b.getAttribute("data-stk-del")); await syncToCloud(); render(); });
 
       document.getElementById("btnAddOrder")?.addEventListener("click", () => { ui.draftImages = []; ui.modal = { type: "order" }; render(); });
       document.querySelectorAll("[data-of]").forEach(b => b.onclick = () => { ui.orderFilter = b.getAttribute("data-of"); render(); });
-      document.querySelectorAll("[data-ord-toggle]").forEach(b => b.onclick = async () => {
-        const o = data.orders.find(x => x.id === b.getAttribute("data-ord-toggle"));
-        if (o) { o.status = o.status === "Pending" ? "Delivered" : "Pending"; await syncToCloud(); render(); }
-      });
-      document.querySelectorAll("[data-ord-del]").forEach(b => b.onclick = async () => {
-        data.orders = data.orders.filter(x => x.id !== b.getAttribute("data-ord-del"));
-        await syncToCloud(); render();
-      });
+      document.querySelectorAll("[data-ord-toggle]").forEach(b => b.onclick = async () => { const o = data.orders.find(x => x.id === b.getAttribute("data-ord-toggle")); if (o) { o.status = o.status === "Pending" ? "Delivered" : "Pending"; await syncToCloud(); render(); } });
+      document.querySelectorAll("[data-ord-del]").forEach(b => b.onclick = async () => { data.orders = data.orders.filter(x => x.id !== b.getAttribute("data-ord-del")); await syncToCloud(); render(); });
 
       document.getElementById("pdfPending")?.addEventListener("click", () => downloadOrdersPDF("pending"));
       document.getElementById("pdfDelivered")?.addEventListener("click", () => downloadOrdersPDF("delivered"));
       document.getElementById("pdfAll")?.addEventListener("click", () => downloadOrdersPDF("all"));
 
       document.getElementById("modalBg")?.addEventListener("click", (e) => { if (e.target.id === "modalBg") { ui.modal = null; render(); } });
-
       document.getElementById("formStock")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("stkName").value.trim();
         const qty = Math.max(0, parseInt(document.getElementById("stkQty").value || "0", 10));
         const price = Math.max(0, parseFloat(document.getElementById("stkPrice").value || "0"));
-        if (ui.modal.item) {
-          ui.modal.item.name = name; ui.modal.item.qty = qty; ui.modal.item.price = price;
-        } else {
-          data.stocks.unshift({ id: "stk_"+Date.now(), name, qty, price });
-        }
+        if (ui.modal.item) { ui.modal.item.name = name; ui.modal.item.qty = qty; ui.modal.item.price = price; }
+        else data.stocks.unshift({ id: "stk_"+Date.now(), name, qty, price });
         ui.modal = null; await syncToCloud(); showToast("Stock saved"); render();
       });
 
@@ -676,8 +654,7 @@
       document.getElementById("formOrder")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         data.orders.unshift({
-          id: "ord_"+Date.now(),
-          date: todayStr(),
+          id: "ord_"+Date.now(), date: todayStr(),
           customer: document.getElementById("ordCust").value.trim(),
           amount: Math.max(0, parseFloat(document.getElementById("ordAmt").value || "0")),
           description: document.getElementById("ordDesc").value.trim(),
@@ -688,11 +665,19 @@
       });
     }
 
+    onAuthStateChanged(auth, async (user) => {
+      ui.user = user || null;
+      if (user) {
+        ui.guestMode = false;
+        loadLocal();
+        await pullFromCloud();
+      }
+      render();
+    });
+
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
-
-    render();
   </script>
 </body>
 </html>
