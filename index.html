@@ -123,6 +123,7 @@
       signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBYU_XJ0d5WviNN1w81o24SGPEDHGtZtyI",
@@ -134,9 +135,12 @@
       measurementId: "G-KJ3C3KC0SB"
     };
 
+    const VAPID_KEY = "BAATtRokt1NYNuevon8ob_OULUd-58vqGaKKrTp8PGvgbj_5enYomTqz7c9cz21mftOs3sc1IN4rzEB23sTGaXk";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const messaging = getMessaging(app);
     const googleProvider = new GoogleAuthProvider();
 
     const THEMES = [
@@ -174,6 +178,7 @@
         records: [],
         stocks: [],
         orders: [],
+        fcmTokens: [],
         lastStockNotifyDate: ""
       };
     }
@@ -224,7 +229,8 @@
             sheet: { date: parsed.sheet?.date || todayISO(), rows: Array.isArray(parsed.sheet?.rows) && parsed.sheet.rows.length ? parsed.sheet.rows : makeRows(30) },
             records: Array.isArray(parsed.records) ? parsed.records : [],
             stocks: Array.isArray(parsed.stocks) ? parsed.stocks : [],
-            orders: Array.isArray(parsed.orders) ? parsed.orders : []
+            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+            fcmTokens: Array.isArray(parsed.fcmTokens) ? parsed.fcmTokens : []
           };
         }
       } catch {}
@@ -249,6 +255,18 @@
       }, 350);
     }
 
+    async function registerPushToken() {
+      try {
+        if (!("serviceWorker" in navigator) || !("Notification" in window)) return;
+        if (Notification.permission !== "granted") return;
+        const reg = await navigator.serviceWorker.ready;
+        const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+        if (!token) return;
+        store.fcmTokens = Array.from(new Set([...(store.fcmTokens || []), token]));
+        scheduleAutoSave();
+      } catch {}
+    }
+
     function bindRealtimeCloud() {
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       unsubCloud = onSnapshot(doc(db, "store_helper_data", docKey()), (snap) => {
@@ -261,7 +279,8 @@
           sheet: remote.sheet?.rows ? remote.sheet : store.sheet,
           records: Array.isArray(remote.records) ? remote.records : store.records,
           stocks: Array.isArray(remote.stocks) ? remote.stocks : store.stocks,
-          orders: Array.isArray(remote.orders) ? remote.orders : store.orders
+          orders: Array.isArray(remote.orders) ? remote.orders : store.orders,
+          fcmTokens: Array.isArray(remote.fcmTokens) ? remote.fcmTokens : store.fcmTokens
         };
         localStorage.setItem(localKey(), JSON.stringify(store));
         ui.pinUnlocked = !store.pin ? true : ui.pinUnlocked;
@@ -306,7 +325,6 @@
       const today = todayISO();
       const tomorrow = new Date(now.getTime() + 86400000).toISOString().slice(0, 10);
 
-      // Stock low / out-of-stock (once per day)
       const lowStocks = store.stocks.filter((s) => Number(s.qty) <= 0 || Number(s.qty) <= Number(s.minQty ?? 2));
       if (lowStocks.length) {
         alerts.push(`Stock Alert: ${lowStocks.map((s) => `${s.name} (${Number(s.qty) <= 0 ? "Out of stock" : "Need to buy: " + s.qty})`).join(", ")}`);
@@ -319,7 +337,6 @@
         }
       }
 
-      // Orders delivery reminder (1 day before) + next order countdown
       store.orders.forEach((o) => {
         if (o.status === "Pending" && o.deliveryDate === tomorrow) {
           alerts.push(`Delivery Tomorrow: ${o.customer} (${fmtDate(o.deliveryDate)})`);
@@ -369,7 +386,6 @@
         docPdf.text(`Store Helper - Order Bill #${idx + 1} (${o.status})`, 14, y);
         y += 7;
 
-        // Excel-style bill table
         const cols = [14, 76, 108, 144, 172];
         const colW = [62, 32, 36, 28, 24];
         const headers = ["Customer / Item", "Date", "Delivery", "Gap Days", "Amount"];
@@ -393,7 +409,6 @@
         });
         y += 13;
 
-        // Description box below bill
         const descText = o.description && o.description.trim() ? o.description.trim() : "No description.";
         const descLines = docPdf.splitTextToSize(descText, 174);
         const boxH = Math.max(16, descLines.length * 5 + 8);
@@ -403,7 +418,6 @@
         docPdf.text(descLines, 16, y + 10.5);
         y += boxH + 8;
 
-        // ALL uploaded images (multi-page as needed)
         const imgs = Array.isArray(o.images) ? o.images : [];
         let x = 14;
         const imgW = 56, imgH = 56, gap = 6;
@@ -685,7 +699,7 @@
                   ? `<div style="display:flex;gap:6px;"><input class="input" id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="Set new PIN" /><button type="button" id="setPinBtn" class="btn success sm">Enable PIN</button></div>`
                   : `<div style="display:flex;gap:6px;"><input class="input" id="oldPin" type="password" inputmode="numeric" placeholder="Current PIN" /><input class="input" id="chgPin" type="password" inputmode="numeric" placeholder="New PIN (blank=off)" /><button type="button" id="updPinBtn" class="btn warning sm">Update/Off</button></div>`
                 }
-                <button type="button" id="btnNotifyPerm" class="btn secondary sm">🔔 Enable Browser Notifications</button>
+                <button type="button" id="btnNotifyPerm" class="btn secondary sm">🔔 Enable Push Notifications</button>
               </div>
             </div>
           </div>`;
@@ -751,7 +765,7 @@
         catch (err) { toast(err.message); }
       };
       document.getElementById("btnGuest").onclick = () => {
-        ui.guest = true; ui.deviceUnlocked = true; loadLocal(); bindRealtimeCloud(); render();
+        ui.guest = true; ui.deviceUnlocked = true; loadLocal(); bindRealtimeCloud(); registerPushToken(); render();
       };
     }
 
@@ -814,7 +828,12 @@
       document.getElementById("btnNotifyPerm")?.addEventListener("click", async () => {
         if (!("Notification" in window)) return toast("Browser notification support nahi karta");
         const perm = await Notification.requestPermission();
-        toast(perm === "granted" ? "Notifications enabled" : "Permission denied");
+        if (perm === "granted") {
+          await registerPushToken();
+          toast("Push notifications enabled");
+        } else {
+          toast("Permission denied");
+        }
       });
 
       document.querySelectorAll("[data-sr]").forEach((inp) => inp.oninput = () => {
@@ -923,6 +942,7 @@
         ui.deviceUnlocked = !store.profile.appPasswordHash;
         ui.showOnboardingPass = !store.profile.appPasswordHash;
         bindRealtimeCloud();
+        registerPushToken();
       }
       render();
     });
@@ -933,4 +953,3 @@
   </script>
 </body>
 </html>
-
