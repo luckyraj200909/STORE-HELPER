@@ -951,5 +951,16 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
   </script>
+<script>
+document.addEventListener("pointerdown", (e) => {
+  const el = e.target.closest("input, textarea, select");
+  if (!el) return;
+  el.disabled = false;
+  el.readOnly = false;
+  el.style.pointerEvents = "auto";
+  el.style.userSelect = "text";
+  setTimeout(() => el.focus(), 0);
+}, true);
+</script>
 </body>
 </html>
