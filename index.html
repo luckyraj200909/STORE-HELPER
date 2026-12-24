@@ -2,965 +2,969 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Store Helper</title>
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0b1324" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --bg-outer: #050914;
-      --bg-app: radial-gradient(circle at 18% 12%, #1d4ed8 0%, #0b1324 45%, #070b14 100%);
-      --bg-header: rgba(15, 23, 42, 0.72);
-      --bg-card: rgba(20, 31, 56, 0.68);
-      --bg-card-soft: rgba(30, 45, 78, 0.65);
-      --bg-input: rgba(9, 15, 28, 0.85);
-      --border: rgba(148, 163, 184, 0.28);
-      --border-strong: rgba(125, 211, 252, 0.55);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-text: #041522;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --depth-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --blur: 16px;
+      --bg: #14080c;
+      --card: #240f17;
+      --card-2: #321520;
+      --text: #fff5f8;
+      --muted: #d6b6c2;
+      --accent: #ff5c8a;
+      --accent-2: #1f9d68;
+      --danger: #e14b64;
+      --border: rgba(255, 255, 255, 0.14);
     }
-    body[data-theme="glass3d"] {}
-    body[data-theme="obsidian3d"] {
-      --bg-app: linear-gradient(160deg, #161b26 0%, #0c0f17 60%, #07090e 100%);
-      --bg-header: #121722; --bg-card: #181f2e; --bg-card-soft: #222b3f; --bg-input: #0d111a;
-      --accent: #60a5fa; --accent-text: #071224; --depth-shadow: 0 14px 30px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+    body.light {
+      --bg: #f7f4f6;
+      --card: #ffffff;
+      --card-2: #f1eaee;
+      --text: #1c1116;
+      --muted: #65535b;
+      --accent: #d92b6b;
+      --accent-2: #158052;
+      --danger: #c92a42;
+      --border: rgba(28, 17, 22, 0.14);
     }
-    body[data-theme="frost3d"] {
-      --bg-app: linear-gradient(155deg, #f1f5f9 0%, #dbeafe 55%, #e2e8f0 100%);
-      --bg-header: rgba(255,255,255,0.85); --bg-card: rgba(255,255,255,0.88); --bg-card-soft: #e2e8f0; --bg-input: #ffffff;
-      --border: rgba(15,23,42,0.14); --border-strong: #0284c7; --text: #0f172a; --muted: #475569;
-      --accent: #0284c7; --accent-text: #ffffff; --depth-shadow: 0 12px 26px rgba(15,23,42,0.12), inset 0 1px 0 #ffffff;
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
-    body[data-theme="emerald3d"] {
-      --bg-app: radial-gradient(circle at 20% 10%, #065f46 0%, #042f2e 55%, #021818 100%);
-      --bg-header: rgba(6,78,59,0.82); --bg-card: rgba(6,95,70,0.72); --bg-card-soft: rgba(15,118,110,0.68); --bg-input: #022c22;
-      --accent: #34d399; --accent-text: #032219; --border-strong: #6ee7b7;
+    input, textarea, select, [contenteditable] {
+      pointer-events: auto;
+      user-select: text;
+      -webkit-user-select: text;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      width: 100%;
+      font-size: 14px;
     }
-    body[data-theme="sunset3d"] {
-      --bg-app: linear-gradient(145deg, #7c2d12 0%, #4c1d95 55%, #1e1b4b 100%);
-      --bg-header: rgba(49,24,78,0.82); --bg-card: rgba(67,29,92,0.72); --bg-card-soft: rgba(91,33,108,0.68); --bg-input: #1f0d2b;
-      --accent: #fb923c; --accent-text: #1c0c04; --border-strong: #fdba74;
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #fff;
+      background: var(--accent);
     }
-    body[data-theme="cyber3d"] {
-      --bg-app: linear-gradient(140deg, #090d26 0%, #1e1b4b 55%, #090914 100%);
-      --bg-header: rgba(17,24,59,0.85); --bg-card: rgba(24,33,82,0.75); --bg-card-soft: rgba(37,49,115,0.72); --bg-input: #070a1c;
-      --accent: #22d3ee; --accent-text: #031721; --border-strong: #67e8f9;
+    button.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    button.green { background: var(--accent-2); }
+    button.danger { background: var(--danger); }
+    button.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
     }
-    body[data-theme="rose3d"] {
-      --bg-app: linear-gradient(150deg, #831843 0%, #4c0519 55%, #1f0913 100%);
-      --bg-header: rgba(76,5,25,0.82); --bg-card: rgba(102,14,43,0.72); --bg-card-soft: rgba(136,19,55,0.68); --bg-input: #260711;
-      --accent: #f472b6; --accent-text: #270415; --border-strong: #fbcfe8;
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .hamburger { width: 40px; height: 40px; padding: 0; font-size: 20px; background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+
+    main { max-width: 920px; margin: 0 auto; padding: 16px 14px 96px; }
+    body.mode-phone main { max-width: 440px; }
+    body.mode-desktop main { max-width: 1180px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
-    body[data-theme="ocean3d"] {
-      --bg-app: linear-gradient(160deg, #0369a1 0%, #0c4a6e 52%, #041b2d 100%);
-      --bg-header: rgba(7,52,82,0.85); --bg-card: rgba(12,74,110,0.75); --bg-card-soft: rgba(14,116,144,0.65); --bg-input: #041a29;
-      --accent: #7dd3fc; --accent-text: #031b2b; --border-strong: #bae6fd;
-    }
-    body[data-theme="violet3d"] {
-      --bg-app: linear-gradient(155deg, #4c1d95 0%, #2e1065 55%, #120726 100%);
-      --bg-header: rgba(46,16,101,0.85); --bg-card: rgba(76,29,149,0.7); --bg-card-soft: rgba(91,33,182,0.68); --bg-input: #170833;
-      --accent: #c4b5fd; --accent-text: #1b0b3d; --border-strong: #ddd6fe;
-    }
-    body[data-theme="nord3d"] {
-      --bg-app: linear-gradient(160deg, #3b4252 0%, #2e3440 58%, #1e232b 100%);
-      --bg-header: rgba(46,52,64,0.88); --bg-card: rgba(59,66,82,0.78); --bg-card-soft: rgba(67,76,94,0.75); --bg-input: #1f242e;
-      --accent: #88c0d0; --accent-text: #162028; --border-strong: #8fbcbb;
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .big-num { font-size: 24px; font-weight: 700; margin-top: 4px; }
+
+    .grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; align-items: center; margin-top: 8px; }
+    body.mode-phone .grid-3 { grid-template-columns: 1fr 1fr; }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card-2);
+      margin-top: 8px;
+      flex-wrap: wrap;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
-    body { background: #04070e; color: var(--text); min-height: 100vh; display: flex; justify-content: center; }
-    .app { width: 100%; max-width: 560px; min-height: 100vh; background: var(--bg-app); border-left: 1px solid var(--border); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: relative; }
-    .header { position: sticky; top: 0; z-index: 25; background: var(--bg-header); backdrop-filter: blur(var(--blur)); border-bottom: 1px solid var(--border); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .avatar { width: 38px; height: 38px; border-radius: 12px; object-fit: cover; border: 1.5px solid var(--border-strong); background: var(--bg-card-soft); display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
-    .content { flex: 1; padding: 12px 12px 92px; display: flex; flex-direction: column; gap: 10px; }
-    .card { background: var(--bg-card); backdrop-filter: blur(var(--blur)); border: 1px solid var(--border); border-radius: 18px; padding: 13px; box-shadow: var(--depth-shadow); }
-    .card-soft { background: var(--bg-card-soft); border: 1px solid var(--border); border-radius: 13px; padding: 10px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .row-sheet { display: grid; grid-template-columns: 28px 1.6fr 0.75fr 0.9fr 34px; gap: 6px; align-items: center; background: var(--bg-card-soft); border: 1px solid var(--border); border-radius: 11px; padding: 6px; }
-    .input, select, textarea { width: 100%; background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; font-size: 13.5px; outline: none; }
-    .input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    .btn { border: none; border-radius: 11px; padding: 9px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
-    .btn.primary { background: var(--accent); color: var(--accent-text); }
-    .btn.success { background: var(--success); color: #fff; }
-    .btn.warning { background: var(--warning); color: #111827; }
-    .btn.danger { background: var(--danger); color: #fff; }
-    .btn.secondary { background: var(--bg-card-soft); color: var(--text); border: 1px solid var(--border); }
-    .btn.sm { padding: 6px 8px; font-size: 11px; border-radius: 9px; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .badge { display: inline-flex; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .badge.ok { background: rgba(34,197,94,0.2); color: #4ade80; }
-    .badge.warn { background: rgba(245,158,11,0.22); color: #fbbf24; }
-    .alert-box { border-left: 4px solid var(--warning); background: rgba(245,158,11,0.14); border-radius: 12px; padding: 9px 11px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
-    .thumbs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 9px; border: 1px solid var(--border-strong); }
-    .nav { position: fixed; bottom: 0; width: 100%; max-width: 560px; background: var(--bg-header); backdrop-filter: blur(var(--blur)); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5,1fr); padding: 6px 6px 10px; z-index: 30; }
-    .nav button { background: transparent; border: none; color: var(--muted); border-radius: 12px; padding: 6px 2px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .nav button.active { background: var(--accent); color: var(--accent-text); }
-    .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .modal { width: 100%; max-width: 490px; max-height: 88vh; overflow-y: auto; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 18px; padding: 15px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--depth-shadow); }
-    .auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #f8fafc; border: 1px solid var(--accent); padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 95; max-width: 92vw; text-align: center; }
-    .theme-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 7px; margin-top: 6px; }
+    nav.bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 8px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+    body.mode-desktop nav.bottom {
+      position: static;
+      max-width: 1180px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    nav.bottom button { background: transparent; color: var(--muted); padding: 8px 4px; font-size: 12px; }
+    nav.bottom button.active { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; display: none; }
+    .drawer-backdrop.open { display: block; }
+    aside.drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 300px; max-width: 86vw;
+      background: var(--card); border-right: 1px solid var(--border); z-index: 50;
+      padding: 16px; transform: translateX(-100%); transition: transform 0.2s ease;
+      display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+    }
+    aside.drawer.open { transform: translateX(0); }
+    .profile-box { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: var(--card-2); }
+    .avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 700; color: #fff; overflow: hidden; flex-shrink: 0; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; max-height: 88vh; overflow-y: auto;
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 7px; text-align: left; }
+    .pill { padding: 3px 8px; border-radius: 999px; font-size: 12px; background: var(--card); border: 1px solid var(--border); }
   </style>
 </head>
-<body data-theme="glass3d">
-  <div id="app" class="app"></div>
+<body>
+  <header>
+    <div class="header-left">
+      <button class="hamburger" id="menuBtn" aria-label="Menu">☰</button>
+      <div>
+        <div style="font-weight:700;">Store Helper</div>
+        <div class="muted" id="modeLabel">Phone View</div>
+      </div>
+    </div>
+    <button class="ghost" id="topPdfBtn">Download PDF</button>
+  </header>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="profile-box">
+      <div class="avatar" id="drawerAvatar">SH</div>
+      <div style="flex:1; min-width:0;">
+        <div id="drawerName" style="font-weight:700;">Store Owner</div>
+        <button class="ghost" id="openProfileBtn" style="margin-top:6px; padding:5px 9px; font-size:12px;">Edit Profile</button>
+      </div>
+    </div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBYU_XJ0d5WviNN1w81o24SGPEDHGtZtyI",
-      authDomain: "shopledger-2ce4d.firebaseapp.com",
-      projectId: "shopledger-2ce4d",
-      storageBucket: "shopledger-2ce4d.firebasestorage.app",
-      messagingSenderId: "354486065944",
-      appId: "1:354486065944:web:4228413a94d789245edc6d",
-      measurementId: "G-KJ3C3KC0SB"
-    };
+    <button class="secondary" id="openBinBtn" style="text-align:left;">🗑️ Bin</button>
 
-    const VAPID_KEY = "BAATtRokt1NYNuevon8ob_OULUd-58vqGaKKrTp8PGvgbj_5enYomTqz7c9cz21mftOs3sc1IN4rzEB23sTGaXk";
+    <div class="card" style="padding:10px; margin:0;">
+      <div class="muted" style="margin-bottom:6px;">Layout Mode</div>
+      <div class="actions">
+        <button class="secondary" id="modePhoneBtn" style="flex:1;">Phone</button>
+        <button class="secondary" id="modeDesktopBtn" style="flex:1;">Desktop</button>
+      </div>
+    </div>
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const messaging = getMessaging(app);
-    const googleProvider = new GoogleAuthProvider();
+    <div class="card" style="padding:10px; margin:0;">
+      <div class="row">
+        <span>Theme</span>
+        <button class="secondary" id="themeToggleBtn">Dark / Light</button>
+      </div>
+    </div>
+  </aside>
 
-    const THEMES = [
-      ["glass3d", "Glass 3D"],
-      ["obsidian3d", "Obsidian Depth"],
-      ["frost3d", "Frost Ceramic"],
-      ["emerald3d", "Emerald 3D"],
-      ["sunset3d", "Sunset Prism"],
-      ["cyber3d", "Cyber Holo"],
-      ["rose3d", "Rose 3D"],
-      ["ocean3d", "Ocean Trench"],
-      ["violet3d", "Violet Neon"],
-      ["nord3d", "Nord Slate"]
-    ];
+  <main id="app"></main>
 
-    const todayISO = () => new Date().toISOString().slice(0, 10);
-    const fmtDate = (iso) => {
-      if (!iso) return "";
-      const d = new Date(iso + "T00:00:00");
-      return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-    };
-    const makeRows = (n = 30) => Array.from({ length: n }, (_, i) => ({ id: i + 1, item: "", qty: "", price: "" }));
-    const maskEmail = (email) => {
-      if (!email || !email.includes("@")) return "guest@local";
-      const [userPart, domainPart] = email.split("@");
-      const prefix = userPart.slice(0, 2);
-      return `${prefix}${"*".repeat(Math.max(4, userPart.length - 2))}@${domainPart}`;
-    };
+  <nav class="bottom">
+    <button data-tab="day" class="active">New Day</button>
+    <button data-tab="records">Save Days</button>
+    <button data-tab="stocks">Stocks</button>
+    <button data-tab="orders">Orders</button>
+    <button data-tab="earnings">Earnings</button>
+  </nav>
 
-    function defaultStore() {
-      return {
-        profile: { name: "", dob: "", avatar: "", appPasswordHash: "" },
-        pin: "",
-        sheet: { date: todayISO(), rows: makeRows(30) },
-        records: [],
-        stocks: [],
-        orders: [],
-        fcmTokens: [],
-        lastStockNotifyDate: ""
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "store_helper_state_v3";
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+    const defaultState = () => ({
+      theme: "dark",
+      viewMode: window.innerWidth >= 900 ? "desktop" : "phone",
+      profile: { name: "Lucky Raj", avatar: "" },
+      dayRows: [{ item: "", qty: 1, rate: 0 }],
+      savedDays: [],
+      stocks: [],
+      orders: [],
+      bin: {
+        savedDays: [],
+        pendingOrders: [],
+        deliveredOrders: []
+      }
+    });
+
+    let state = loadState();
+    let activeTab = "day";
+    let ordersSubTab = "Pending";
+    let binSubTab = "savedDays";
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        const base = defaultState();
+        return {
+          ...base,
+          ...raw,
+          profile: { ...base.profile, ...(raw.profile || {}) },
+          bin: { ...base.bin, ...(raw.bin || {}) }
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      applyAppearance();
+      renderDrawer();
+    }
+
+    function applyAppearance() {
+      document.body.classList.toggle("light", state.theme === "light");
+      document.body.classList.toggle("mode-phone", state.viewMode === "phone");
+      document.body.classList.toggle("mode-desktop", state.viewMode === "desktop");
+      document.getElementById("modeLabel").textContent =
+        state.viewMode === "desktop" ? "Desktop View" : "Phone View";
+    }
+
+    function rowAmt(r) {
+      return (Number(r.qty) || 0) * (Number(r.rate) || 0);
+    }
+    function dayTotal(rows = []) {
+      return rows.reduce((s, r) => s + rowAmt(r), 0);
+    }
+    function totalEarning() {
+      return state.savedDays.reduce((s, d) => s + (Number(d.earning) || dayTotal(d.rows)), 0);
+    }
+
+    function downloadPdf(filename, title, lines) {
+      const jsPDF = window.jspdf?.jsPDF;
+      if (!jsPDF) {
+        alert("PDF generator load nahi hua.");
+        return;
+      }
+      const doc = new jsPDF({ unit: "pt", format: "a4" });
+      doc.setFontSize(16);
+      doc.text(title, 40, 50);
+      doc.setFontSize(10);
+      doc.text(`Generated: ${new Date().toLocaleString()}`, 40, 68);
+      let y = 98;
+      lines.forEach((line) => {
+        const parts = doc.splitTextToSize(String(line), 515);
+        parts.forEach((p) => {
+          if (y > 780) {
+            doc.addPage();
+            y = 50;
+          }
+          doc.text(p, 40, y);
+          y += 16;
+        });
+      });
+      doc.save(`${filename}.pdf`);
+    }
+
+    function downloadStocksPdf() {
+      const lines = state.stocks.length
+        ? state.stocks.map((s, i) => `${i + 1}. ${s.name} | Qty: ${s.qty} | Min: ${s.minQty ?? 2} | Price: Rs.${s.price || 0}`)
+        : ["No stocks added."];
+      downloadPdf("all_stocks", "All Stocks Report", lines);
+    }
+
+    function downloadOrdersPdf(status) {
+      const list = state.orders.filter((o) => o.status === status);
+      const lines = list.length
+        ? list.map((o, i) => `${i + 1}. ${o.customer} | ${o.item || "-"} | Qty: ${o.qty || 1} | Rs.${o.price || 0} | Date: ${o.date || "-"}`)
+        : [`No ${status} orders.`];
+      downloadPdf(`${status.toLowerCase()}_orders`, `${status} Orders Report`, lines);
+    }
+
+    function downloadSavedDaysPdf() {
+      const lines = [
+        `Total Earning: Rs.${totalEarning()}`,
+        ...state.savedDays.map((d, i) => `${i + 1}. Date: ${d.date} | Earning: Rs.${d.earning ?? dayTotal(d.rows)} | Rows: ${(d.rows || []).length}`)
+      ];
+      downloadPdf("saved_days", "Saved Days Report", lines);
+    }
+
+    function downloadSingleDayPdf(day) {
+      const lines = [
+        `Date: ${day.date}`,
+        `Total Earning: Rs.${day.earning ?? dayTotal(day.rows)}`,
+        ...(day.rows || []).map((r, i) => `${i + 1}. ${r.item || "-"} | Qty: ${r.qty} | Rate: ${r.rate} | Amount: Rs.${rowAmt(r)}`)
+      ];
+      downloadPdf(`day_${day.date}`, `Day Report - ${day.date}`, lines);
+    }
+
+    function downloadEarningsPdf() {
+      const lines = [
+        `Total Earning: Rs.${totalEarning()}`,
+        `Total Saved Days: ${state.savedDays.length}`,
+        ...state.savedDays.map((d) => `${d.date}: Rs.${d.earning ?? dayTotal(d.rows)}`)
+      ];
+      downloadPdf("total_earning", "Total Earning Report", lines);
+    }
+
+    function confirmAction(message, onOk) {
+      openModal(`
+        <h3 style="margin-top:0;">Confirm</h3>
+        <p class="muted">${message}</p>
+        <div class="actions" style="justify-content:flex-end; margin-top:14px;">
+          <button class="secondary" id="mCancel">Cancel</button>
+          <button class="danger" id="mOk">OK</button>
+        </div>
+      `);
+      document.getElementById("mCancel").onclick = closeModal;
+      document.getElementById("mOk").onclick = () => {
+        closeModal();
+        onOk();
       };
     }
 
-    let store = defaultStore();
-    let unsubCloud = null;
-    let saveTimer = null;
-    let toastTimer = null;
-
-    const ui = {
-      user: null,
-      guest: false,
-      authMode: "login",
-      authError: "",
-      deviceUnlocked: false,
-      pinUnlocked: false,
-      showOnboardingPass: false,
-      activeTab: "newday",
-      orderFilter: "all",
-      showSettings: false,
-      modal: null,
-      draftImages: [],
-      toast: "",
-      syncLabel: "Auto-Sync"
-    };
-
-    async function sha256(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    function openModal(html) {
+      const box = document.getElementById("modalBox");
+      box.innerHTML = html;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
     }
 
-    function docKey() {
-      return ui.user ? `user_${ui.user.uid}` : "guest_store_helper";
+    function openDrawer() {
+      document.getElementById("drawer").classList.add("open");
+      document.getElementById("drawerBackdrop").classList.add("open");
     }
-    function localKey() {
-      return `store_helper_v3_${docKey()}`;
-    }
-
-    function loadLocal() {
-      store = defaultStore();
-      try {
-        const parsed = JSON.parse(localStorage.getItem(localKey()));
-        if (parsed && typeof parsed === "object") {
-          store = {
-            ...defaultStore(),
-            ...parsed,
-            profile: { ...defaultStore().profile, ...(parsed.profile || {}) },
-            sheet: { date: parsed.sheet?.date || todayISO(), rows: Array.isArray(parsed.sheet?.rows) && parsed.sheet.rows.length ? parsed.sheet.rows : makeRows(30) },
-            records: Array.isArray(parsed.records) ? parsed.records : [],
-            stocks: Array.isArray(parsed.stocks) ? parsed.stocks : [],
-            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-            fcmTokens: Array.isArray(parsed.fcmTokens) ? parsed.fcmTokens : []
-          };
-        }
-      } catch {}
-      ui.pinUnlocked = !store.pin;
+    function closeDrawer() {
+      document.getElementById("drawer").classList.remove("open");
+      document.getElementById("drawerBackdrop").classList.remove("open");
     }
 
-    function scheduleAutoSave() {
-      localStorage.setItem(localKey(), JSON.stringify(store));
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(async () => {
-        try {
-          ui.syncLabel = "Saving...";
-          await setDoc(doc(db, "store_helper_data", docKey()), {
-            ...store,
-            email: ui.user?.email || "guest",
-            updatedAt: Date.now()
-          }, { merge: true });
-          ui.syncLabel = "Synced";
-        } catch {
-          ui.syncLabel = "Offline Saved";
-        }
-      }, 350);
-    }
-
-    async function registerPushToken() {
-      try {
-        if (!("serviceWorker" in navigator) || !("Notification" in window)) return;
-        if (Notification.permission !== "granted") return;
-        const reg = await navigator.serviceWorker.ready;
-        const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
-        if (!token) return;
-        store.fcmTokens = Array.from(new Set([...(store.fcmTokens || []), token]));
-        scheduleAutoSave();
-      } catch {}
-    }
-
-    function bindRealtimeCloud() {
-      if (unsubCloud) { unsubCloud(); unsubCloud = null; }
-      unsubCloud = onSnapshot(doc(db, "store_helper_data", docKey()), (snap) => {
-        if (!snap.exists()) return;
-        const remote = snap.data();
-        store = {
-          ...defaultStore(),
-          ...remote,
-          profile: { ...defaultStore().profile, ...(remote.profile || {}) },
-          sheet: remote.sheet?.rows ? remote.sheet : store.sheet,
-          records: Array.isArray(remote.records) ? remote.records : store.records,
-          stocks: Array.isArray(remote.stocks) ? remote.stocks : store.stocks,
-          orders: Array.isArray(remote.orders) ? remote.orders : store.orders,
-          fcmTokens: Array.isArray(remote.fcmTokens) ? remote.fcmTokens : store.fcmTokens
-        };
-        localStorage.setItem(localKey(), JSON.stringify(store));
-        ui.pinUnlocked = !store.pin ? true : ui.pinUnlocked;
-        ui.syncLabel = "Live Sync";
-        render();
-      }, () => { ui.syncLabel = "Offline"; });
-    }
-
-    function toast(msg) {
-      ui.toast = msg;
-      render();
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { ui.toast = ""; render(); }, 3000);
-    }
-
-    const fmtINR = (n) => "₹" + (Number(n) || 0).toLocaleString("en-IN");
-    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-
-    function readImageBase64(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 900;
-            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.72));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function buildNotifications() {
-      const alerts = [];
-      const now = new Date();
-      const today = todayISO();
-      const tomorrow = new Date(now.getTime() + 86400000).toISOString().slice(0, 10);
-
-      const lowStocks = store.stocks.filter((s) => Number(s.qty) <= 0 || Number(s.qty) <= Number(s.minQty ?? 2));
-      if (lowStocks.length) {
-        alerts.push(`Stock Alert: ${lowStocks.map((s) => `${s.name} (${Number(s.qty) <= 0 ? "Out of stock" : "Need to buy: " + s.qty})`).join(", ")}`);
-        if (store.lastStockNotifyDate !== today) {
-          store.lastStockNotifyDate = today;
-          scheduleAutoSave();
-          if ("Notification" in window && Notification.permission === "granted") {
-            new Notification("Store Helper — Stock Alert", { body: alerts[alerts.length - 1] });
-          }
-        }
-      }
-
-      store.orders.forEach((o) => {
-        if (o.status === "Pending" && o.deliveryDate === tomorrow) {
-          alerts.push(`Delivery Tomorrow: ${o.customer} (${fmtDate(o.deliveryDate)})`);
-        }
-        if (o.status === "Delivered" && Number(o.nextOrderGapDays) > 0 && o.deliveredAt) {
-          const nextDate = new Date(new Date(o.deliveredAt + "T00:00:00").getTime() + Number(o.nextOrderGapDays) * 86400000);
-          const diffDays = Math.ceil((nextDate.getTime() - new Date(today + "T00:00:00").getTime()) / 86400000);
-          const nextIso = nextDate.toISOString().slice(0, 10);
-          if (diffDays > 0) {
-            alerts.push(`Next order ${diffDays} day to go — get ready for next order (${o.customer})`);
-          }
-          if (nextIso === tomorrow) {
-            alerts.push(`Reminder: ${o.customer} ka next order kal (${fmtDate(nextIso)}) hai.`);
-          }
-        }
-      });
-
-      return alerts;
-    }
-
-    function exportRecordsExcelCSV() {
-      const lines = ["Date,Row,Item,Qty,Price"];
-      store.records.forEach((rec) => {
-        (rec.items || []).forEach((it, idx) => {
-          lines.push(`"${rec.date}",${idx + 1},"${String(it.item || "").replace(/"/g, '""')}",${it.qty || 0},${it.price || 0}`);
-        });
-        lines.push(`"${rec.date}",TOTAL,"Day Total","",${rec.total || 0}`);
-      });
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "Store_Helper_Customer_Records.csv";
-      a.click();
-      toast("Customer records Excel/CSV downloaded");
-    }
-
-    function downloadOrdersPDF(filterType) {
-      const { jsPDF } = window.jspdf;
-      const docPdf = new jsPDF({ unit: "mm", format: "a4" });
-      const list = filterType === "all" ? store.orders : store.orders.filter((o) => o.status.toLowerCase() === filterType);
-      if (!list.length) return toast(`No ${filterType} orders.`);
-
-      let y = 14;
-      list.forEach((o, idx) => {
-        if (idx > 0) { docPdf.addPage(); y = 14; }
-        docPdf.setFontSize(14);
-        docPdf.text(`Store Helper - Order Bill #${idx + 1} (${o.status})`, 14, y);
-        y += 7;
-
-        const cols = [14, 76, 108, 144, 172];
-        const colW = [62, 32, 36, 28, 24];
-        const headers = ["Customer / Item", "Date", "Delivery", "Gap Days", "Amount"];
-        docPdf.setFontSize(9.5);
-        headers.forEach((h, i) => {
-          docPdf.rect(cols[i], y, colW[i], 8);
-          docPdf.text(h, cols[i] + 2, y + 5.3);
-        });
-        y += 8;
-
-        const vals = [
-          String(o.customer || "-").slice(0, 32),
-          fmtDate(o.date),
-          fmtDate(o.deliveryDate) || "-",
-          String(o.nextOrderGapDays || 0),
-          `Rs.${Number(o.amount || 0)}`
-        ];
-        vals.forEach((v, i) => {
-          docPdf.rect(cols[i], y, colW[i], 8);
-          docPdf.text(v, cols[i] + 2, y + 5.3);
-        });
-        y += 13;
-
-        const descText = o.description && o.description.trim() ? o.description.trim() : "No description.";
-        const descLines = docPdf.splitTextToSize(descText, 174);
-        const boxH = Math.max(16, descLines.length * 5 + 8);
-        docPdf.rect(14, y, 182, boxH);
-        docPdf.setFontSize(9);
-        docPdf.text("Description:", 16, y + 5);
-        docPdf.text(descLines, 16, y + 10.5);
-        y += boxH + 8;
-
-        const imgs = Array.isArray(o.images) ? o.images : [];
-        let x = 14;
-        const imgW = 56, imgH = 56, gap = 6;
-        imgs.forEach((src) => {
-          if (x + imgW > 198) { x = 14; y += imgH + gap; }
-          if (y + imgH > 282) { docPdf.addPage(); y = 16; x = 14; }
-          try { docPdf.addImage(src, "JPEG", x, y, imgW, imgH); } catch {}
-          x += imgW + gap;
-        });
-      });
-
-      docPdf.save(`Store_Helper_${filterType}_orders.pdf`);
-      toast("Full PDF with bill, description & all photos downloaded");
+    function renderDrawer() {
+      const name = state.profile.name || "Store Owner";
+      document.getElementById("drawerName").textContent = name;
+      const av = document.getElementById("drawerAvatar");
+      av.innerHTML = state.profile.avatar
+        ? `<img src="${state.profile.avatar}" alt="Profile" />`
+        : name.slice(0, 2).toUpperCase();
     }
 
     function render() {
-      const root = document.getElementById("app");
-      let html = ui.toast ? `<div class="toast">${esc(ui.toast)}</div>` : "";
+      applyAppearance();
+      renderDrawer();
+      document.querySelectorAll("nav.bottom button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === activeTab);
+      });
 
-      if (!ui.user && !ui.guest) {
-        html += `
-          <div class="auth-wrap">
-            <div class="modal" style="max-width:420px;">
-              <div style="text-align:center;">
-                <h2 style="font-size:22px;">Store Helper</h2>
-                <div class="muted">Google • Email/Password • Guest</div>
-              </div>
-              <button type="button" id="btnGoogle" class="btn primary">🔵 Sign in with Google</button>
-              <div class="grid-2">
-                <button type="button" id="tabLogin" class="btn ${ui.authMode==="login"?"primary":"secondary"} sm">Login</button>
-                <button type="button" id="tabSignup" class="btn ${ui.authMode==="signup"?"primary":"secondary"} sm">Create Account</button>
-              </div>
-              <form id="authForm" style="display:flex;flex-direction:column;gap:8px;">
-                <input class="input" id="authEmail" type="email" placeholder="Email" required />
-                <input class="input" id="authPass" type="password" placeholder="Password (min 6 chars)" minlength="6" required />
-                <button type="submit" class="btn success">${ui.authMode === "login" ? "Login" : "Sign Up"}</button>
-              </form>
-              <button type="button" id="btnResetEmail" class="btn secondary sm">✉️ Send Password Reset Email</button>
-              ${ui.authError ? `<div style="color:#f87171;font-size:12px;font-weight:700;">${esc(ui.authError)}</div>` : ""}
-              <button type="button" id="btnGuest" class="btn secondary">👤 Continue as Guest</button>
+      const app = document.getElementById("app");
+      if (activeTab === "day") renderNewDay(app);
+      else if (activeTab === "records") renderSaveDays(app);
+      else if (activeTab === "stocks") renderStocks(app);
+      else if (activeTab === "orders") renderOrders(app);
+      else renderEarnings(app);
+    }
+
+    function renderNewDay(app) {
+      const total = dayTotal(state.dayRows);
+      app.innerHTML = `
+        <div class="card">
+          <div class="row">
+            <div>
+              <div class="muted">Today's Sheet (${todayStr()})</div>
+              <div class="big-num">₹${total}</div>
             </div>
-          </div>`;
-        root.innerHTML = html;
-        bindAuth();
-        return;
-      }
+            <div class="actions">
+              <button class="secondary" id="addRowBtn">+ Add Row</button>
+              <button class="green" id="saveDayBtn">Save Day</button>
+              <button class="ghost" id="dayPdfBtn">Download PDF</button>
+            </div>
+          </div>
+          ${state.dayRows.map((r, i) => `
+            <div class="grid-3">
+              <input placeholder="Item name" value="${esc(r.item)}" data-idx="${i}" data-field="item" />
+              <input type="number" min="0" placeholder="Qty" value="${r.qty}" data-idx="${i}" data-field="qty" />
+              <input type="number" min="0" placeholder="Rate" value="${r.rate}" data-idx="${i}" data-field="rate" />
+              <button class="danger" data-del-row="${i}">✕</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
 
-      if (ui.showOnboardingPass) {
-        html += `
-          <div class="auth-wrap">
-            <form id="onboardForm" class="modal" style="max-width:420px;">
-              <h3>Complete Profile & App Password</h3>
-              <div class="muted">Account: ${esc(maskEmail(ui.user?.email || ""))}</div>
-              <input class="input" id="obName" value="${esc(store.profile.name)}" placeholder="Your Name" required />
-              <input class="input" id="obPass" type="password" minlength="6" placeholder="Set App Password (min 6 chars)" required />
-              <button type="submit" class="btn primary">Save & Continue</button>
-            </form>
-          </div>`;
-        root.innerHTML = html;
-        document.getElementById("onboardForm").onsubmit = async (e) => {
-          e.preventDefault();
-          const name = document.getElementById("obName").value.trim();
-          const pass = document.getElementById("obPass").value;
-          store.profile.name = name;
-          store.profile.appPasswordHash = await sha256(pass);
-          ui.showOnboardingPass = false;
-          ui.deviceUnlocked = true;
-          scheduleAutoSave();
-          toast("Name & password saved");
+      app.querySelectorAll("[data-field]").forEach((inp) => {
+        inp.oninput = () => {
+          const i = Number(inp.dataset.idx);
+          const f = inp.dataset.field;
+          state.dayRows[i][f] = f === "item" ? inp.value : Number(inp.value);
+          saveState();
+          app.querySelector(".big-num").textContent = `₹${dayTotal(state.dayRows)}`;
+        };
+      });
+      app.querySelectorAll("[data-del-row]").forEach((btn) => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.delRow);
+          state.dayRows.splice(i, 1);
+          if (!state.dayRows.length) state.dayRows.push({ item: "", qty: 1, rate: 0 });
+          saveState();
           render();
         };
-        return;
-      }
-
-      if (store.profile.appPasswordHash && !ui.deviceUnlocked) {
-        html += `
-          <div class="auth-wrap">
-            <form id="devicePassForm" class="modal" style="max-width:390px;">
-              <h3>🔐 Device Password Required</h3>
-              <div class="muted">${esc(store.profile.name || "User")} • ${esc(maskEmail(ui.user?.email || ""))}</div>
-              <input class="input" id="devPass" type="password" placeholder="Enter your password" required />
-              <button type="submit" class="btn primary">Unlock</button>
-              <button type="button" id="devLogout" class="btn secondary sm">Logout</button>
-            </form>
-          </div>`;
-        root.innerHTML = html;
-        document.getElementById("devicePassForm").onsubmit = async (e) => {
-          e.preventDefault();
-          const h = await sha256(document.getElementById("devPass").value);
-          if (h === store.profile.appPasswordHash) { ui.deviceUnlocked = true; render(); }
-          else toast("Wrong password");
-        };
-        document.getElementById("devLogout").onclick = doLogout;
-        return;
-      }
-
-      if (store.pin && !ui.pinUnlocked) {
-        html += `
-          <div class="auth-wrap">
-            <form id="pinUnlockForm" class="modal" style="max-width:360px;">
-              <h3>🔒 Enter App PIN</h3>
-              <input class="input" id="pinUnlockInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" required />
-              <button type="submit" class="btn primary">Unlock</button>
-              <button type="button" id="pinLogout" class="btn secondary sm">Logout</button>
-            </form>
-          </div>`;
-        root.innerHTML = html;
-        document.getElementById("pinUnlockForm").onsubmit = (e) => {
-          e.preventDefault();
-          if (document.getElementById("pinUnlockInput").value === store.pin) { ui.pinUnlocked = true; render(); }
-          else toast("Wrong PIN");
-        };
-        document.getElementById("pinLogout").onclick = doLogout;
-        return;
-      }
-
-      const alerts = buildNotifications();
-      const sheetTotal = store.sheet.rows.reduce((s, r) => s + (parseFloat(r.price) || 0), 0);
-      const recTotal = store.records.reduce((s, r) => s + (Number(r.total) || 0), 0);
-      const delTotal = store.orders.filter((o) => o.status === "Delivered").reduce((s, o) => s + (Number(o.amount) || 0), 0);
-      const pendTotal = store.orders.filter((o) => o.status === "Pending").reduce((s, o) => s + (Number(o.amount) || 0), 0);
-      const stkTotal = store.stocks.reduce((s, x) => s + (Number(x.price) || 0), 0);
-
-      const displayName = store.profile.name || ui.user?.displayName || "Store Owner";
-      const avatarHtml = store.profile.avatar
-        ? `<img class="avatar" src="${store.profile.avatar}" alt="avatar" />`
-        : `<div class="avatar">${esc(displayName.slice(0, 1).toUpperCase())}</div>`;
-
-      html += `
-        <header class="header">
-          <div class="brand">
-            ${avatarHtml}
-            <div style="min-width:0;">
-              <div style="font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(displayName)}</div>
-              <div class="muted">${esc(maskEmail(ui.user?.email || "guest@local"))} • ${esc(ui.syncLabel)}</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" id="btnOpenSettings" class="btn secondary sm">⚙️ Settings</button>
-            <button type="button" id="btnLogout" class="btn danger sm">Logout</button>
-          </div>
-        </header>
-        <main class="content">`;
-
-      if (alerts.length) {
-        html += `<div class="alert-box">${alerts.map((a) => `<div>🔔 ${esc(a)}</div>`).join("")}</div>`;
-      }
-
-      if (ui.activeTab === "newday") {
-        html += `
-          <div class="card">
-            <div class="muted">NEW DAY SHEET • ${esc(fmtDate(store.sheet.date))}</div>
-            <div style="font-size:22px;font-weight:800;margin:4px 0 8px;">Total: ${fmtINR(sheetTotal)}</div>
-            <div class="grid-3">
-              <button type="button" id="btnNewDay" class="btn warning">+ New Day</button>
-              <button type="button" id="btnSaveDay" class="btn success">💾 Save Day</button>
-              <button type="button" id="btnAddRow" class="btn primary">+ Add Row</button>
-            </div>
-          </div>
-          <div class="card" style="display:flex;flex-direction:column;gap:6px;">
-            ${store.sheet.rows.map((r) => `
-              <div class="row-sheet">
-                <span class="muted" style="text-align:center;font-weight:700;">${r.id}</span>
-                <input class="input" data-sr="${r.id}" data-sf="item" value="${esc(r.item)}" placeholder="Customer / Item" />
-                <input class="input" type="number" data-sr="${r.id}" data-sf="qty" value="${esc(r.qty)}" placeholder="Qty" />
-                <input class="input" type="number" data-sr="${r.id}" data-sf="price" value="${esc(r.price)}" placeholder="₹0" />
-                <button type="button" class="btn danger sm" data-sclr="${r.id}">✕</button>
-              </div>
-            `).join("")}
-          </div>`;
-      } else if (ui.activeTab === "records") {
-        html += `
-          <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-            <div><div class="muted">CUSTOMER RECORDS</div><div style="font-size:18px;font-weight:800;">${store.records.length} Days</div></div>
-            <button type="button" id="btnExportCsv" class="btn success sm">📊 Excel/CSV</button>
-          </div>`;
-        html += store.records.map((r) => `
-          <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-            <div><b>${esc(fmtDate(r.date))}</b><div class="muted">${(r.items || []).length} rows • ${fmtINR(r.total)}</div></div>
-            <button type="button" class="btn danger sm" data-rdel="${r.id}">🗑️</button>
-          </div>`).join("") || `<div class="card muted">No saved day records.</div>`;
-      } else if (ui.activeTab === "stocks") {
-        html += `
-          <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-            <div><div class="muted">STOCKS</div><div style="font-size:19px;font-weight:800;">${fmtINR(stkTotal)}</div></div>
-            <button type="button" id="btnAddStock" class="btn success sm">+ Add Stock</button>
-          </div>`;
-        html += store.stocks.map((s) => {
-          const isOut = Number(s.qty) <= 0;
-          return `
-          <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-            <div>
-              <b>${esc(s.name)}</b> <span class="badge ${isOut ? "warn" : "ok"}">${isOut ? "Out of stock" : "Qty: " + s.qty}</span>
-              <div class="muted">Min alert: ${s.minQty ?? 2} • ${fmtINR(s.price)}</div>
-            </div>
-            <div style="display:flex;gap:5px;">
-              <button type="button" class="btn secondary sm" data-sedit="${s.id}">✏️</button>
-              <button type="button" class="btn danger sm" data-sdel="${s.id}">🗑️</button>
-            </div>
-          </div>`;
-        }).join("") || `<div class="card muted">No stock items.</div>`;
-      } else if (ui.activeTab === "orders") {
-        const list = ui.orderFilter === "all" ? store.orders : store.orders.filter((o) => o.status.toLowerCase() === ui.orderFilter);
-        html += `
-          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <b>Orders (${store.orders.length})</b>
-              <button type="button" id="btnAddOrder" class="btn success sm">+ Add Order</button>
-            </div>
-            <div class="grid-3">
-              <button type="button" id="pdfPending" class="btn secondary sm">📄 Pending PDF</button>
-              <button type="button" id="pdfDelivered" class="btn secondary sm">📄 Delivered PDF</button>
-              <button type="button" id="pdfAll" class="btn primary sm">📄 All PDF</button>
-            </div>
-            <div class="grid-3">
-              <button type="button" class="btn ${ui.orderFilter==="all"?"primary":"secondary"} sm" data-of="all">All</button>
-              <button type="button" class="btn ${ui.orderFilter==="pending"?"primary":"secondary"} sm" data-of="pending">Pending</button>
-              <button type="button" class="btn ${ui.orderFilter==="delivered"?"primary":"secondary"} sm" data-of="delivered">Delivered</button>
-            </div>
-          </div>`;
-        html += list.map((o) => `
-          <div class="card" style="display:flex;flex-direction:column;gap:6px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div><b>${esc(o.customer)}</b> • ${fmtINR(o.amount)} <span class="badge ${o.status==="Delivered"?"ok":"warn"}">${o.status}</span></div>
-              <div style="display:flex;gap:4px;">
-                <button type="button" class="btn warning sm" data-otog="${o.id}">⇄</button>
-                <button type="button" class="btn danger sm" data-odel="${o.id}">🗑️</button>
-              </div>
-            </div>
-            <div class="muted">Delivery: ${esc(fmtDate(o.deliveryDate) || "-")} • Gap after delivery: ${Number(o.nextOrderGapDays || 0)} day(s) • Photos: ${(o.images || []).length}</div>
-            ${o.description ? `<div class="card-soft" style="font-size:12.5px;">${esc(o.description)}</div>` : ""}
-            ${o.images?.length ? `<div class="thumbs">${o.images.map((src) => `<img src="${src}" />`).join("")}</div>` : ""}
-          </div>`).join("") || `<div class="card muted">No orders.</div>`;
-      } else {
-        html += `
-          <div class="card"><div class="muted">TOTAL EARNINGS</div><div style="font-size:28px;font-weight:800;color:#4ade80;">${fmtINR(recTotal + delTotal)}</div></div>
-          <div class="grid-2">
-            <div class="card"><div class="muted">Records</div><b>${fmtINR(recTotal)}</b></div>
-            <div class="card"><div class="muted">Delivered</div><b>${fmtINR(delTotal)}</b></div>
-            <div class="card"><div class="muted">Pending</div><b>${fmtINR(pendTotal)}</b></div>
-            <div class="card"><div class="muted">Stocks</div><b>${fmtINR(stkTotal)}</b></div>
-          </div>`;
-      }
-
-      html += `</main>
-        <nav class="nav">
-          <button type="button" class="${ui.activeTab==="newday"?"active":""}" data-tab="newday">🧾<span>New Day</span></button>
-          <button type="button" class="${ui.activeTab==="records"?"active":""}" data-tab="records">📊<span>Records</span></button>
-          <button type="button" class="${ui.activeTab==="stocks"?"active":""}" data-tab="stocks">📦<span>Stocks</span></button>
-          <button type="button" class="${ui.activeTab==="orders"?"active":""}" data-tab="orders">🚚<span>Orders</span></button>
-          <button type="button" class="${ui.activeTab==="earnings"?"active":""}" data-tab="earnings">💰<span>Earnings</span></button>
-        </nav>`;
-
-      if (ui.showSettings) {
-        const curTheme = document.body.getAttribute("data-theme");
-        html += `
-          <div class="backdrop" id="settingsBg">
-            <div class="modal">
-              <div style="display:flex;justify-content:space-between;align-items:center;"><h3>⚙️ Settings</h3><button type="button" id="closeSettings" class="btn secondary sm">✕</button></div>
-              <div class="card-soft">
-                <div class="muted">Profile (${esc(maskEmail(ui.user?.email || "guest@local"))})</div>
-                <div style="display:flex;gap:8px;align-items:center;margin:8px 0;">
-                  ${avatarHtml}
-                  <input class="input" type="file" id="avatarFile" accept="image/*" />
-                </div>
-                <input class="input" id="profName" value="${esc(store.profile.name)}" placeholder="Your Name" style="margin-bottom:6px;" />
-                <input class="input" id="profDob" type="date" value="${esc(store.profile.dob)}" />
-                <button type="button" id="saveProfileBtn" class="btn primary sm" style="margin-top:7px;">Save Profile</button>
-              </div>
-              <div class="card-soft">
-                <div class="muted">10 Realistic 3D Themes</div>
-                <div class="theme-grid">
-                  ${THEMES.map(([id, label]) => `<button type="button" class="btn ${curTheme===id?"primary":"secondary"} sm" data-theme="${id}">${label}</button>`).join("")}
-                </div>
-              </div>
-              <div class="card-soft" style="display:flex;flex-direction:column;gap:7px;">
-                <div class="muted">App PIN Lock (${store.pin ? "Active" : "Off"})</div>
-                ${!store.pin
-                  ? `<div style="display:flex;gap:6px;"><input class="input" id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="Set new PIN" /><button type="button" id="setPinBtn" class="btn success sm">Enable PIN</button></div>`
-                  : `<div style="display:flex;gap:6px;"><input class="input" id="oldPin" type="password" inputmode="numeric" placeholder="Current PIN" /><input class="input" id="chgPin" type="password" inputmode="numeric" placeholder="New PIN (blank=off)" /><button type="button" id="updPinBtn" class="btn warning sm">Update/Off</button></div>`
-                }
-                <button type="button" id="btnNotifyPerm" class="btn secondary sm">🔔 Enable Push Notifications</button>
-              </div>
-            </div>
-          </div>`;
-      }
-
-      if (ui.modal?.type === "stock") {
-        const s = ui.modal.item;
-        html += `
-          <div class="backdrop" id="modalBg"><form id="stockForm" class="modal">
-            <h3>${s ? "Edit Stock" : "Add Stock"}</h3>
-            <input class="input" id="stkName" value="${esc(s?.name || "")}" placeholder="Item Name" required />
-            <input class="input" id="stkQty" type="number" value="${s?.qty ?? 1}" placeholder="Quantity" required />
-            <input class="input" id="stkMin" type="number" value="${s?.minQty ?? 2}" placeholder="Low Stock Alert Qty" required />
-            <input class="input" id="stkPrice" type="number" value="${s?.price ?? ""}" placeholder="Price (₹)" required />
-            <button type="submit" class="btn primary">Save</button>
-          </form></div>`;
-      }
-
-      if (ui.modal?.type === "order") {
-        html += `
-          <div class="backdrop" id="modalBg"><form id="orderForm" class="modal">
-            <h3>Add Order</h3>
-            <input class="input" id="ordCust" placeholder="Customer / Order Name" required />
-            <input class="input" id="ordAmt" type="number" placeholder="Amount (₹)" required />
-            <label class="muted">Delivery Date</label>
-            <input class="input" id="ordDelDate" type="date" value="${todayISO()}" />
-            <label class="muted">Next Order Gap (Days after Delivered)</label>
-            <input class="input" id="ordGap" type="number" min="0" value="0" placeholder="e.g. 3" />
-            <textarea class="input" id="ordDesc" rows="3" placeholder="Description"></textarea>
-            <select id="ordStatus"><option value="Pending">Pending</option><option value="Delivered">Delivered</option></select>
-            <label class="muted">Upload Unlimited Photos</label>
-            <input class="input" id="ordPhotos" type="file" accept="image/*" multiple />
-            <div class="thumbs">${ui.draftImages.map((src) => `<img src="${src}" />`).join("")}</div>
-            <button type="submit" class="btn primary">Save Order</button>
-          </form></div>`;
-      }
-
-      root.innerHTML = html;
-      bindApp();
-    }
-
-    function bindAuth() {
-      document.getElementById("tabLogin").onclick = () => { ui.authMode = "login"; ui.authError = ""; render(); };
-      document.getElementById("tabSignup").onclick = () => { ui.authMode = "signup"; ui.authError = ""; render(); };
-      document.getElementById("btnGoogle").onclick = async () => {
-        ui.authError = "";
-        try { await signInWithPopup(auth, googleProvider); }
-        catch (err) { ui.authError = err.message; render(); }
-      };
-      document.getElementById("authForm").onsubmit = async (e) => {
-        e.preventDefault(); ui.authError = "";
-        const em = document.getElementById("authEmail").value.trim();
-        const pw = document.getElementById("authPass").value;
-        try {
-          if (ui.authMode === "login") await signInWithEmailAndPassword(auth, em, pw);
-          else await createUserWithEmailAndPassword(auth, em, pw);
-        } catch (err) { ui.authError = err.message; render(); }
-      };
-      document.getElementById("btnResetEmail").onclick = async () => {
-        const em = document.getElementById("authEmail").value.trim();
-        if (!em) return toast("Pehle email likho");
-        try { await sendPasswordResetEmail(auth, em); toast("Reset link email par bhej diya gaya"); }
-        catch (err) { toast(err.message); }
-      };
-      document.getElementById("btnGuest").onclick = () => {
-        ui.guest = true; ui.deviceUnlocked = true; loadLocal(); bindRealtimeCloud(); registerPushToken(); render();
-      };
-    }
-
-    async function doLogout() {
-      if (unsubCloud) { unsubCloud(); unsubCloud = null; }
-      ui.guest = false; ui.deviceUnlocked = false; ui.pinUnlocked = false; ui.showSettings = false;
-      try { await signOut(auth); } catch {}
-      render();
-    }
-
-    function saveCurrentSheetToRecords() {
-      const items = store.sheet.rows.filter((r) => String(r.item || "").trim() || Number(r.price) > 0);
-      if (!items.length) return false;
-      const total = items.reduce((s, r) => s + (parseFloat(r.price) || 0), 0);
-      store.records.unshift({ id: "rec_" + Date.now(), date: store.sheet.date || todayISO(), total, items });
-      return true;
-    }
-
-    function bindApp() {
-      document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => { ui.activeTab = b.getAttribute("data-tab"); render(); });
-      document.getElementById("btnLogout")?.addEventListener("click", doLogout);
-      document.getElementById("btnOpenSettings")?.addEventListener("click", () => { ui.showSettings = true; render(); });
-      document.getElementById("closeSettings")?.addEventListener("click", () => { ui.showSettings = false; render(); });
-      document.getElementById("settingsBg")?.addEventListener("click", (e) => { if (e.target.id === "settingsBg") { ui.showSettings = false; render(); } });
-
-      document.querySelectorAll("[data-theme]").forEach((b) => b.onclick = () => {
-        const t = b.getAttribute("data-theme");
-        document.body.setAttribute("data-theme", t);
-        localStorage.setItem("store_helper_theme_3d", t);
+      });
+      document.getElementById("addRowBtn").onclick = () => {
+        state.dayRows.push({ item: "", qty: 1, rate: 0 });
+        saveState();
         render();
-      });
-
-      document.getElementById("avatarFile")?.addEventListener("change", async (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        store.profile.avatar = await readImageBase64(f);
-        scheduleAutoSave(); toast("Profile picture updated"); render();
-      });
-
-      document.getElementById("saveProfileBtn")?.addEventListener("click", () => {
-        store.profile.name = document.getElementById("profName").value.trim();
-        store.profile.dob = document.getElementById("profDob").value || "";
-        scheduleAutoSave(); toast("Profile saved"); render();
-      });
-
-      document.getElementById("setPinBtn")?.addEventListener("click", () => {
-        const p = (document.getElementById("newPin").value || "").trim();
-        if (p.length < 4) return toast("Min 4-digit PIN daalo");
-        store.pin = p; ui.pinUnlocked = true; scheduleAutoSave(); toast("PIN enabled"); render();
-      });
-
-      document.getElementById("updPinBtn")?.addEventListener("click", () => {
-        const oldP = document.getElementById("oldPin").value;
-        const newP = document.getElementById("chgPin").value.trim();
-        if (oldP !== store.pin) return toast("Purana PIN galat hai");
-        store.pin = newP; ui.pinUnlocked = true; scheduleAutoSave();
-        toast(newP ? "PIN changed" : "PIN deactivated"); render();
-      });
-
-      document.getElementById("btnNotifyPerm")?.addEventListener("click", async () => {
-        if (!("Notification" in window)) return toast("Browser notification support nahi karta");
-        const perm = await Notification.requestPermission();
-        if (perm === "granted") {
-          await registerPushToken();
-          toast("Push notifications enabled");
-        } else {
-          toast("Permission denied");
-        }
-      });
-
-      document.querySelectorAll("[data-sr]").forEach((inp) => inp.oninput = () => {
-        const row = store.sheet.rows.find((x) => x.id === Number(inp.getAttribute("data-sr")));
-        if (row) { row[inp.getAttribute("data-sf")] = inp.value; scheduleAutoSave(); }
-      });
-      document.querySelectorAll("[data-sclr]").forEach((b) => b.onclick = () => {
-        const row = store.sheet.rows.find((x) => x.id === Number(b.getAttribute("data-sclr")));
-        if (row) { row.item = ""; row.qty = ""; row.price = ""; scheduleAutoSave(); render(); }
-      });
-      document.getElementById("btnAddRow")?.addEventListener("click", () => {
-        store.sheet.rows.push({ id: store.sheet.rows.length + 1, item: "", qty: "", price: "" });
-        scheduleAutoSave(); render();
-      });
-      document.getElementById("btnSaveDay")?.addEventListener("click", () => {
-        if (saveCurrentSheetToRecords()) { scheduleAutoSave(); toast("Day saved"); render(); }
-        else toast("Kuch likha nahi hai");
-      });
-      document.getElementById("btnNewDay")?.addEventListener("click", () => {
-        const saved = saveCurrentSheetToRecords();
-        store.sheet = { date: todayISO(), rows: makeRows(30) };
-        scheduleAutoSave();
-        toast(saved ? "Purana day auto-save ho gaya, new day shuru" : "New day shuru");
-        render();
-      });
-
-      document.getElementById("btnExportCsv")?.addEventListener("click", exportRecordsExcelCSV);
-      document.querySelectorAll("[data-rdel]").forEach((b) => b.onclick = () => {
-        store.records = store.records.filter((x) => x.id !== b.getAttribute("data-rdel"));
-        scheduleAutoSave(); render();
-      });
-
-      document.getElementById("btnAddStock")?.addEventListener("click", () => { ui.modal = { type: "stock", item: null }; render(); });
-      document.querySelectorAll("[data-sedit]").forEach((b) => b.onclick = () => {
-        ui.modal = { type: "stock", item: store.stocks.find((x) => x.id === b.getAttribute("data-sedit")) }; render();
-      });
-      document.querySelectorAll("[data-sdel]").forEach((b) => b.onclick = () => {
-        store.stocks = store.stocks.filter((x) => x.id !== b.getAttribute("data-sdel"));
-        scheduleAutoSave(); render();
-      });
-
-      document.getElementById("btnAddOrder")?.addEventListener("click", () => { ui.draftImages = []; ui.modal = { type: "order" }; render(); });
-      document.querySelectorAll("[data-of]").forEach((b) => b.onclick = () => { ui.orderFilter = b.getAttribute("data-of"); render(); });
-      document.querySelectorAll("[data-otog]").forEach((b) => b.onclick = () => {
-        const o = store.orders.find((x) => x.id === b.getAttribute("data-otog"));
-        if (!o) return;
-        o.status = o.status === "Pending" ? "Delivered" : "Pending";
-        if (o.status === "Delivered") o.deliveredAt = todayISO();
-        scheduleAutoSave(); render();
-      });
-      document.querySelectorAll("[data-odel]").forEach((b) => b.onclick = () => {
-        store.orders = store.orders.filter((x) => x.id !== b.getAttribute("data-odel"));
-        scheduleAutoSave(); render();
-      });
-
-      document.getElementById("pdfPending")?.addEventListener("click", () => downloadOrdersPDF("pending"));
-      document.getElementById("pdfDelivered")?.addEventListener("click", () => downloadOrdersPDF("delivered"));
-      document.getElementById("pdfAll")?.addEventListener("click", () => downloadOrdersPDF("all"));
-
-      document.getElementById("modalBg")?.addEventListener("click", (e) => { if (e.target.id === "modalBg") { ui.modal = null; render(); } });
-
-      document.getElementById("stockForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("stkName").value.trim();
-        const qty = Math.max(0, parseInt(document.getElementById("stkQty").value || "0", 10));
-        const minQty = Math.max(0, parseInt(document.getElementById("stkMin").value || "2", 10));
-        const price = Math.max(0, parseFloat(document.getElementById("stkPrice").value || "0"));
-        if (ui.modal.item) { Object.assign(ui.modal.item, { name, qty, minQty, price }); }
-        else store.stocks.unshift({ id: "stk_" + Date.now(), name, qty, minQty, price });
-        ui.modal = null; scheduleAutoSave(); toast("Stock saved"); render();
-      });
-
-      document.getElementById("ordPhotos")?.addEventListener("change", async (e) => {
-        const files = Array.from(e.target.files || []);
-        for (const f of files) ui.draftImages.push(await readImageBase64(f));
-        toast(`${files.length} photo(s) attached`); render();
-      });
-
-      document.getElementById("orderForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const status = document.getElementById("ordStatus").value;
-        store.orders.unshift({
-          id: "ord_" + Date.now(),
-          date: todayISO(),
-          customer: document.getElementById("ordCust").value.trim(),
-          amount: Math.max(0, parseFloat(document.getElementById("ordAmt").value || "0")),
-          deliveryDate: document.getElementById("ordDelDate").value || "",
-          nextOrderGapDays: Math.max(0, parseInt(document.getElementById("ordGap").value || "0", 10)),
-          description: document.getElementById("ordDesc").value.trim(),
-          status,
-          deliveredAt: status === "Delivered" ? todayISO() : "",
-          images: ui.draftImages
+      };
+      document.getElementById("dayPdfBtn").onclick = () => {
+        downloadPdf("current_day", `Day Sheet - ${todayStr()}`, [
+          `Total: Rs.${dayTotal(state.dayRows)}`,
+          ...state.dayRows.map((r, i) => `${i + 1}. ${r.item || "-"} | Qty: ${r.qty} | Rate: ${r.rate} | Amt: Rs.${rowAmt(r)}`)
+        ]);
+      };
+      document.getElementById("saveDayBtn").onclick = () => {
+        const earning = dayTotal(state.dayRows);
+        state.savedDays.unshift({
+          id: uid(),
+          date: todayStr(),
+          rows: JSON.parse(JSON.stringify(state.dayRows)),
+          earning
         });
-        ui.draftImages = []; ui.modal = null; scheduleAutoSave(); toast("Order saved"); render();
+        state.dayRows = [{ item: "", qty: 1, rate: 0 }];
+        saveState();
+        activeTab = "records";
+        render();
+      };
+    }
+
+    function renderSaveDays(app) {
+      const total = totalEarning();
+      app.innerHTML = `
+        <div class="card">
+          <div class="row">
+            <div>
+              <div class="muted">Total Earning</div>
+              <div class="big-num">₹${total}</div>
+            </div>
+            <button class="ghost" id="saveDaysPdfBtn">Download PDF</button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:6px;">Saved Days (${state.savedDays.length})</div>
+          ${state.savedDays.length ? state.savedDays.map((d) => {
+            const earn = d.earning ?? dayTotal(d.rows);
+            return `
+              <div class="list-item">
+                <div>
+                  <div style="font-weight:600;">${d.date}</div>
+                  <div class="muted">Earning: ₹${earn} · ${(d.rows || []).length} rows</div>
+                </div>
+                <div class="actions">
+                  <button class="secondary" data-view-day="${d.id}">View</button>
+                  <button class="secondary" data-edit-day="${d.id}">Edit</button>
+                  <button class="ghost" data-pdf-day="${d.id}">Download PDF</button>
+                  <button class="danger" data-del-day="${d.id}">Delete</button>
+                </div>
+              </div>
+            `;
+          }).join("") : `<div class="muted">No saved days yet.</div>`}
+        </div>
+      `;
+
+      document.getElementById("saveDaysPdfBtn").onclick = downloadSavedDaysPdf;
+
+      app.querySelectorAll("[data-view-day]").forEach((b) => {
+        b.onclick = () => {
+          const d = state.savedDays.find((x) => x.id === b.dataset.viewDay);
+          if (!d) return;
+          openModal(`
+            <h3 style="margin-top:0;">Day Details · ${d.date}</h3>
+            <div class="muted">Earning: ₹${d.earning ?? dayTotal(d.rows)}</div>
+            <table>
+              <thead><tr><th>#</th><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+              <tbody>
+                ${(d.rows || []).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.item || "-")}</td><td>${r.qty}</td><td>${r.rate}</td><td>₹${rowAmt(r)}</td></tr>`).join("")}
+              </tbody>
+            </table>
+            <div class="actions" style="justify-content:flex-end; margin-top:12px;">
+              <button class="ghost" id="mPdf">Download PDF</button>
+              <button id="mClose">Close</button>
+            </div>
+          `);
+          document.getElementById("mPdf").onclick = () => downloadSingleDayPdf(d);
+          document.getElementById("mClose").onclick = closeModal;
+        };
+      });
+
+      app.querySelectorAll("[data-edit-day]").forEach((b) => {
+        b.onclick = () => {
+          const d = state.savedDays.find((x) => x.id === b.dataset.editDay);
+          if (!d) return;
+          const rowsCopy = JSON.parse(JSON.stringify(d.rows || []));
+          const renderEditRows = () => rowsCopy.map((r, i) => `
+            <div class="grid-3">
+              <input value="${esc(r.item)}" data-er-i="${i}" data-er-f="item" placeholder="Item" />
+              <input type="number" value="${r.qty}" data-er-i="${i}" data-er-f="qty" placeholder="Qty" />
+              <input type="number" value="${r.rate}" data-er-i="${i}" data-er-f="rate" placeholder="Rate" />
+              <button class="danger" data-er-del="${i}">✕</button>
+            </div>
+          `).join("");
+
+          openModal(`
+            <h3 style="margin-top:0;">Edit Day (${d.date})</h3>
+            <div class="muted" style="margin-bottom:8px;">Date automatically preserved: <b>${d.date}</b></div>
+            <div id="editDayRows">${renderEditRows()}</div>
+            <div class="actions" style="justify-content:space-between; margin-top:12px;">
+              <button class="secondary" id="erAdd">+ Row</button>
+              <div class="actions">
+                <button class="secondary" id="erCancel">Cancel</button>
+                <button class="green" id="erSave">Save</button>
+              </div>
+            </div>
+          `);
+          const bindEdit = () => {
+            const box = document.getElementById("editDayRows");
+            box.innerHTML = renderEditRows();
+            box.querySelectorAll("[data-er-f]").forEach((inp) => {
+              inp.oninput = () => {
+                const i = Number(inp.dataset.erI);
+                const f = inp.dataset.erF;
+                rowsCopy[i][f] = f === "item" ? inp.value : Number(inp.value);
+              };
+            });
+            box.querySelectorAll("[data-er-del]").forEach((btn) => {
+              btn.onclick = () => {
+                rowsCopy.splice(Number(btn.dataset.erDel), 1);
+                bindEdit();
+              };
+            });
+          };
+          bindEdit();
+          document.getElementById("erAdd").onclick = () => { rowsCopy.push({ item: "", qty: 1, rate: 0 }); bindEdit(); };
+          document.getElementById("erCancel").onclick = closeModal;
+          document.getElementById("erSave").onclick = () => {
+            d.rows = rowsCopy;
+            d.earning = dayTotal(rowsCopy);
+            saveState();
+            closeModal();
+            render();
+          };
+        };
+      });
+
+      app.querySelectorAll("[data-pdf-day]").forEach((b) => {
+        b.onclick = () => {
+          const d = state.savedDays.find((x) => x.id === b.dataset.pdfDay);
+          if (d) downloadSingleDayPdf(d);
+        };
+      });
+
+      app.querySelectorAll("[data-del-day]").forEach((b) => {
+        b.onclick = () => {
+          confirmAction("Are you sure you want to move this day to Bin?", () => {
+            const idx = state.savedDays.findIndex((x) => x.id === b.dataset.delDay);
+            if (idx < 0) return;
+            const [removed] = state.savedDays.splice(idx, 1);
+            state.bin.savedDays.unshift(removed);
+            saveState();
+            render();
+          });
+        };
       });
     }
 
-    const savedTheme = localStorage.getItem("store_helper_theme_3d");
-    if (savedTheme) document.body.setAttribute("data-theme", savedTheme);
-
-    onAuthStateChanged(auth, (user) => {
-      ui.user = user || null;
-      if (user) {
-        ui.guest = false;
-        loadLocal();
-        ui.deviceUnlocked = !store.profile.appPasswordHash;
-        ui.showOnboardingPass = !store.profile.appPasswordHash;
-        bindRealtimeCloud();
-        registerPushToken();
-      }
-      render();
-    });
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    function renderStocks(app) {
+      app.innerHTML = `
+        <div class="card">
+          <div class="row">
+            <div style="font-weight:700;">Stocks (${state.stocks.length})</div>
+            <div class="actions">
+              <button class="green" id="addStockBtn">+ Add Stock</button>
+              <button class="ghost" id="stocksPdfBtn">Download PDF</button>
+            </div>
+          </div>
+          ${state.stocks.length ? state.stocks.map((s) => `
+            <div class="list-item">
+              <div>
+                <div style="font-weight:600;">${esc(s.name)}</div>
+                <div class="muted">Qty: ${s.qty} · Min: ${s.minQty ?? 2} · Price: ₹${s.price || 0}</div>
+              </div>
+              <div class="actions">
+                <button class="secondary" data-edit-stock="${s.id}">Edit</button>
+                <button class="danger" data-del-stock="${s.id}">Delete</button>
+              </div>
+            </div>
+          `).join("") : `<div class="muted" style="margin-top:8px;">No stocks yet.</div>`}
+        </div>
+      `;
+      document.getElementById("stocksPdfBtn").onclick = downloadStocksPdf;
+      document.getElementById("addStockBtn").onclick = () => openStockModal(null);
+      app.querySelectorAll("[data-edit-stock]").forEach((b) => {
+        b.onclick = () => openStockModal(state.stocks.find((x) => x.id === b.dataset.editStock));
+      });
+      app.querySelectorAll("[data-del-stock]").forEach((b) => {
+        b.onclick = () => {
+          confirmAction("Are you sure you want to delete this stock item?", () => {
+            state.stocks = state.stocks.filter((x) => x.id !== b.dataset.delStock);
+            saveState();
+            render();
+          });
+        };
+      });
     }
+
+    function openStockModal(item) {
+      const s = item || { id: uid(), name: "", qty: 0, minQty: 2, price: 0 };
+      openModal(`
+        <h3 style="margin-top:0;">${item ? "Edit Stock" : "Add Stock"}</h3>
+        <div class="field"><label>Item Name</label><input id="sName" value="${esc(s.name)}" /></div>
+        <div class="field"><label>Quantity</label><input id="sQty" type="number" value="${s.qty}" /></div>
+        <div class="field"><label>Min Quantity</label><input id="sMin" type="number" value="${s.minQty ?? 2}" /></div>
+        <div class="field"><label>Price (₹)</label><input id="sPrice" type="number" value="${s.price || 0}" /></div>
+        <div class="actions" style="justify-content:flex-end;">
+          <button class="secondary" id="sCancel">Cancel</button>
+          <button class="green" id="sSave">Save</button>
+        </div>
+      `);
+      document.getElementById("sCancel").onclick = closeModal;
+      document.getElementById("sSave").onclick = () => {
+        s.name = document.getElementById("sName").value.trim();
+        s.qty = Number(document.getElementById("sQty").value) || 0;
+        s.minQty = Number(document.getElementById("sMin").value) || 0;
+        s.price = Number(document.getElementById("sPrice").value) || 0;
+        if (!s.name) return alert("Item name required.");
+        if (!item) state.stocks.unshift(s);
+        saveState();
+        closeModal();
+        render();
+      };
+    }
+
+    function renderOrders(app) {
+      const pendingCount = state.orders.filter((o) => o.status === "Pending").length;
+      const deliveredCount = state.orders.filter((o) => o.status === "Delivered").length;
+      const list = state.orders.filter((o) => o.status === ordersSubTab);
+
+      app.innerHTML = `
+        <div class="card">
+          <div class="row">
+            <div class="actions">
+              <button class="${ordersSubTab === "Pending" ? "" : "secondary"}" id="tabPending">Pending Orders (${pendingCount})</button>
+              <button class="${ordersSubTab === "Delivered" ? "" : "secondary"}" id="tabDelivered">Delivered Orders (${deliveredCount})</button>
+            </div>
+            <div class="actions">
+              <button class="green" id="addOrderBtn">+ Add Order</button>
+              <button class="ghost" id="orderSubPdfBtn">Download PDF</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:6px;">${ordersSubTab} Orders (${list.length})</div>
+          ${list.length ? list.map((o) => `
+            <div class="list-item">
+              <div>
+                <div style="font-weight:600;">${esc(o.customer)} <span class="pill">${o.status}</span></div>
+                <div class="muted">${esc(o.item || "-")} · Qty: ${o.qty || 1} · ₹${o.price || 0} · Date: ${o.date || "-"}</div>
+              </div>
+              <div class="actions">
+                <button class="secondary" data-view-order="${o.id}">View</button>
+                <button class="secondary" data-edit-order="${o.id}">Edit</button>
+                <button class="ghost" data-pdf-order="${o.id}">Download PDF</button>
+                <button class="danger" data-del-order="${o.id}">Delete</button>
+              </div>
+            </div>
+          `).join("") : `<div class="muted">No ${ordersSubTab.toLowerCase()} orders.</div>`}
+        </div>
+      `;
+
+      document.getElementById("tabPending").onclick = () => { ordersSubTab = "Pending"; render(); };
+      document.getElementById("tabDelivered").onclick = () => { ordersSubTab = "Delivered"; render(); };
+      document.getElementById("orderSubPdfBtn").onclick = () => downloadOrdersPdf(ordersSubTab);
+      document.getElementById("addOrderBtn").onclick = () => openOrderModal(null);
+
+      app.querySelectorAll("[data-view-order]").forEach((b) => {
+        b.onclick = () => {
+          const o = state.orders.find((x) => x.id === b.dataset.viewOrder);
+          if (!o) return;
+          openModal(`
+            <h3 style="margin-top:0;">Order Details</h3>
+            <p><b>Customer:</b> ${esc(o.customer)}</p>
+            <p><b>Status:</b> ${o.status}</p>
+            <p><b>Item:</b> ${esc(o.item || "-")}</p>
+            <p><b>Qty:</b> ${o.qty || 1} · <b>Price:</b> ₹${o.price || 0}</p>
+            <p><b>Date:</b> ${o.date || "-"}</p>
+            <div class="actions" style="justify-content:flex-end;">
+              <button id="mClose">Close</button>
+            </div>
+          `);
+          document.getElementById("mClose").onclick = closeModal;
+        };
+      });
+
+      app.querySelectorAll("[data-edit-order]").forEach((b) => {
+        b.onclick = () => openOrderModal(state.orders.find((x) => x.id === b.dataset.editOrder));
+      });
+
+      app.querySelectorAll("[data-pdf-order]").forEach((b) => {
+        b.onclick = () => {
+          const o = state.orders.find((x) => x.id === b.dataset.pdfOrder);
+          if (o) downloadPdf(`order_${o.customer}_${o.status}`, `Order - ${o.customer}`, [
+            `Status: ${o.status}`,
+            `Customer: ${o.customer}`,
+            `Item: ${o.item || "-"}`,
+            `Qty: ${o.qty || 1}`,
+            `Price: Rs.${o.price || 0}`,
+            `Date: ${o.date || "-"}`
+          ]);
+        };
+      });
+
+      app.querySelectorAll("[data-del-order]").forEach((b) => {
+        b.onclick = () => {
+          confirmAction("Are you sure you want to move this order to Bin?", () => {
+            const idx = state.orders.findIndex((x) => x.id === b.dataset.delOrder);
+            if (idx < 0) return;
+            const [removed] = state.orders.splice(idx, 1);
+            if (removed.status === "Delivered") state.bin.deliveredOrders.unshift(removed);
+            else state.bin.pendingOrders.unshift(removed);
+            saveState();
+            render();
+          });
+        };
+      });
+    }
+
+    function openOrderModal(existing) {
+      const o = existing || {
+        id: uid(),
+        customer: "",
+        item: "",
+        qty: 1,
+        price: 0,
+        status: ordersSubTab,
+        date: todayStr()
+      };
+      openModal(`
+        <h3 style="margin-top:0;">${existing ? "Edit Order" : "Add Order"}</h3>
+        <div class="field"><label>Customer Name</label><input id="oCust" value="${esc(o.customer)}" /></div>
+        <div class="field"><label>Item</label><input id="oItem" value="${esc(o.item || "")}" /></div>
+        <div class="field"><label>Quantity</label><input id="oQty" type="number" value="${o.qty || 1}" /></div>
+        <div class="field"><label>Price (₹)</label><input id="oPrice" type="number" value="${o.price || 0}" /></div>
+        <div class="field">
+          <label>Status</label>
+          <select id="oStatus">
+            <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+            <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
+          </select>
+        </div>
+        <div class="actions" style="justify-content:flex-end;">
+          <button class="secondary" id="oCancel">Cancel</button>
+          <button class="green" id="oSave">Save</button>
+        </div>
+      `);
+      document.getElementById("oCancel").onclick = closeModal;
+      document.getElementById("oSave").onclick = () => {
+        o.customer = document.getElementById("oCust").value.trim();
+        o.item = document.getElementById("oItem").value.trim();
+        o.qty = Number(document.getElementById("oQty").value) || 1;
+        o.price = Number(document.getElementById("oPrice").value) || 0;
+        o.status = document.getElementById("oStatus").value;
+        if (!o.customer) return alert("Customer name required.");
+        if (!existing) state.orders.unshift(o);
+        ordersSubTab = o.status;
+        saveState();
+        closeModal();
+        render();
+      };
+    }
+
+    function renderEarnings(app) {
+      const total = totalEarning();
+      app.innerHTML = `
+        <div class="card">
+          <div class="row">
+            <div>
+              <div class="muted">Total Earning</div>
+              <div class="big-num">₹${total}</div>
+              <div class="muted" style="margin-top:4px;">From ${state.savedDays.length} saved days</div>
+            </div>
+            <button class="ghost" id="earnPdfBtn">Download PDF</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("earnPdfBtn").onclick = downloadEarningsPdf;
+    }
+
+    function openBinModal() {
+      const renderBinContent = () => {
+        const key = binSubTab;
+        const list = state.bin[key] || [];
+        openModal(`
+          <div class="row" style="margin-bottom:10px;">
+            <h3 style="margin:0;">🗑️ Bin</h3>
+            <button class="secondary" id="bClose">Close</button>
+          </div>
+          <div class="actions" style="margin-bottom:10px;">
+            <button class="${binSubTab === "savedDays" ? "" : "secondary"}" data-bt="savedDays">Save Days (${state.bin.savedDays.length})</button>
+            <button class="${binSubTab === "pendingOrders" ? "" : "secondary"}" data-bt="pendingOrders">Pending (${state.bin.pendingOrders.length})</button>
+            <button class="${binSubTab === "deliveredOrders" ? "" : "secondary"}" data-bt="deliveredOrders">Delivered (${state.bin.deliveredOrders.length})</button>
+          </div>
+          ${list.length ? list.map((item, i) => `
+            <div class="list-item">
+              <div>
+                <div style="font-weight:600;">${esc(item.date || item.customer || "Item")}</div>
+                <div class="muted">${key === "savedDays" ? `Earning: ₹${item.earning ?? dayTotal(item.rows)}` : `${esc(item.item || "-")} · ₹${item.price || 0}`}</div>
+              </div>
+              <div class="actions">
+                <button class="green" data-restore="${i}">Restore</button>
+                <button class="danger" data-perm="${i}">Delete Permanently</button>
+              </div>
+            </div>
+          `).join("") : `<div class="muted">Empty section.</div>`}
+        `);
+
+        document.getElementById("bClose").onclick = closeModal;
+        document.querySelectorAll("[data-bt]").forEach((btn) => {
+          btn.onclick = () => { binSubTab = btn.dataset.bt; renderBinContent(); };
+        });
+        document.querySelectorAll("[data-restore]").forEach((btn) => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.restore);
+            const [restored] = state.bin[key].splice(idx, 1);
+            if (!restored) return;
+            if (key === "savedDays") state.savedDays.unshift(restored);
+            else if (key === "pendingOrders") { restored.status = "Pending"; state.orders.unshift(restored); }
+            else { restored.status = "Delivered"; state.orders.unshift(restored); }
+            saveState();
+            renderBinContent();
+            render();
+          };
+        });
+        document.querySelectorAll("[data-perm]").forEach((btn) => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.perm);
+            const target = state.bin[key][idx];
+            if (!target) return;
+            confirmAction("Are you sure to delete permanently?", () => {
+              state.bin[key].splice(idx, 1);
+              saveState();
+              openBinModal();
+              render();
+            });
+          };
+        });
+      };
+      renderBinContent();
+    }
+
+    function openProfileModal() {
+      let tempAvatar = state.profile.avatar || "";
+      openModal(`
+        <h3 style="margin-top:0;">Edit Profile</h3>
+        <div class="field"><label>Name</label><input id="pName" value="${esc(state.profile.name || "")}" /></div>
+        <div class="field"><label>Profile Photo</label><input id="pFile" type="file" accept="image/*" /></div>
+        <div class="actions" style="justify-content:flex-end;">
+          <button class="secondary" id="pCancel">Cancel</button>
+          <button class="green" id="pSave">Save</button>
+        </div>
+      `);
+      document.getElementById("pFile").onchange = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { tempAvatar = String(reader.result || ""); };
+        reader.readAsDataURL(file);
+      };
+      document.getElementById("pCancel").onclick = closeModal;
+      document.getElementById("pSave").onclick = () => {
+        state.profile.name = document.getElementById("pName").value.trim() || "Store Owner";
+        state.profile.avatar = tempAvatar;
+        saveState();
+        closeModal();
+      };
+    }
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    document.getElementById("menuBtn").onclick = openDrawer;
+    document.getElementById("drawerBackdrop").onclick = closeDrawer;
+    document.getElementById("openProfileBtn").onclick = () => { closeDrawer(); openProfileModal(); };
+    document.getElementById("openBinBtn").onclick = () => { closeDrawer(); openBinModal(); };
+    document.getElementById("themeToggleBtn").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+    };
+    document.getElementById("modePhoneBtn").onclick = () => {
+      state.viewMode = "phone";
+      saveState();
+      closeDrawer();
+      render();
+    };
+    document.getElementById("modeDesktopBtn").onclick = () => {
+      state.viewMode = "desktop";
+      saveState();
+      closeDrawer();
+      render();
+    };
+    document.getElementById("topPdfBtn").onclick = () => {
+      if (activeTab === "stocks") downloadStocksPdf();
+      else if (activeTab === "orders") downloadOrdersPdf(ordersSubTab);
+      else if (activeTab === "records") downloadSavedDaysPdf();
+      else if (activeTab === "earnings") downloadEarningsPdf();
+      else downloadPdf("current_day", `Day Sheet - ${todayStr()}`, [
+        `Total: Rs.${dayTotal(state.dayRows)}`,
+        ...state.dayRows.map((r, i) => `${i + 1}. ${r.item || "-"} | Qty: ${r.qty} | Rate: ${r.rate} | Amt: Rs.${rowAmt(r)}`)
+      ]);
+    };
+    document.querySelectorAll("nav.bottom button").forEach((b) => {
+      b.onclick = () => { activeTab = b.dataset.tab; render(); };
+    });
+    document.getElementById("modalBackdrop").onclick = (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    };
+
+    render();
   </script>
-<script>
-document.addEventListener("pointerdown", (e) => {
-  const el = e.target.closest("input, textarea, select");
-  if (!el) return;
-  el.disabled = false;
-  el.readOnly = false;
-  el.style.pointerEvents = "auto";
-  el.style.userSelect = "text";
-  setTimeout(() => el.focus(), 0);
-}, true);
-</script>
 </body>
 </html>
