@@ -1,17 +1,27 @@
 import admin from "firebase-admin";
 
-const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
-admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
+const rawCreds = process.env.FIREBASE_SERVICE_ACCOUNT;
+if (!rawCreds) {
+  throw new Error("Missing FIREBASE_SERVICE_ACCOUNT secret");
+}
+
+const serviceAccount = JSON.parse(rawCreds);
+if (!admin.apps.length) {
+  admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
+}
 const db = admin.firestore();
 
+const DAY_MS = 86400000;
 const today = new Date().toISOString().slice(0, 10);
-const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+const tomorrow = new Date(Date.now() + DAY_MS).toISOString().slice(0, 10);
 
 const snap = await db.collection("store_helper_data").get();
 
-for (const doc of snap.docs) {
-  const data = doc.data();
-  const tokens = Array.isArray(data.fcmTokens) ? data.fcmTokens : [];
+for (const docSnap of snap.docs) {
+  const data = docSnap.data() || {};
+  const tokens = Array.isArray(data.fcmTokens)
+    ? [...new Set(data.fcmTokens.filter(Boolean))]
+    : [];
   if (!tokens.length) continue;
 
   const messages = [];
@@ -33,14 +43,13 @@ for (const doc of snap.docs) {
     }
     if (o.status === "Delivered" && Number(o.nextOrderGapDays) > 0 && o.deliveredAt) {
       const nextTime =
-        new Date(o.deliveredAt + "T00:00:00").getTime() +
-        Number(o.nextOrderGapDays) * 86400000;
+        new Date(`${o.deliveredAt}T00:00:00Z`).getTime() +
+        Number(o.nextOrderGapDays) * DAY_MS;
       const nextIso = new Date(nextTime).toISOString().slice(0, 10);
-      const daysLeft = Math.ceil(
-        (nextTime - new Date(today + "T00:00:00").getTime()) / 86400000
-      );
+      const todayTime = new Date(`${today}T00:00:00Z`).getTime();
+      const daysLeft = Math.ceil((nextTime - todayTime) / DAY_MS);
       if (daysLeft > 0) {
-        messages.push(`Next order ${daysLeft} day to go — get ready for next order (${o.customer})`);
+        messages.push(`Next order ${daysLeft} day to go (${o.customer})`);
       }
       if (nextIso === tomorrow) {
         messages.push(`Reminder: ${o.customer} ka next order kal hai.`);
@@ -48,13 +57,30 @@ for (const doc of snap.docs) {
     }
   }
 
-  if (messages.length) {
-    await admin.messaging().sendEachForMulticast({
-      tokens,
-      notification: {
-        title: "Store Helper Alert",
-        body: messages.join(" | ").slice(0, 240)
+  if (!messages.length) continue;
+
+  const body = messages.join(" | ").slice(0, 240);
+  for (let i = 0; i < tokens.length; i += 500) {
+    const chunk = tokens.slice(i, i + 500);
+    const res = await admin.messaging().sendEachForMulticast({
+      tokens: chunk,
+      notification: { title: "Store Helper Alert", body }
+    });
+
+    const invalidTokens = [];
+    res.responses.forEach((r, idx) => {
+      if (
+        !r.success &&
+        (r.error?.code === "messaging/registration-token-not-registered" ||
+          r.error?.code === "messaging/invalid-registration-token")
+      ) {
+        invalidTokens.push(chunk[idx]);
       }
     });
+
+    if (invalidTokens.length) {
+      const cleaned = tokens.filter((t) => !invalidTokens.includes(t));
+      await docSnap.ref.update({ fcmTokens: cleaned });
+    }
   }
 }
